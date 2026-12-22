@@ -1,0 +1,85 @@
+import java.security.MessageDigest
+
+plugins {
+    id 'com.android.application'
+}
+
+// One APK that patches the user's own copy of Instagram on the phone.
+// The module comes from :app, the patcher is the LSPatch release jar below.
+def lspatchUrl = 'https://github.com/JingMatrix/LSPatch/releases/download/v1.2/lspatch-v1.2-487-release.jar'
+def lspatchSha = 'd238fdc414d121b7fa454d8b4ccf420df3a8c97d563761861ff92bd9c5da2165'
+def lspatchDir = layout.buildDirectory.dir('lspatch')
+def bundled = layout.buildDirectory.dir('bundled-assets')
+
+android {
+    namespace 'ru.lexa.naurgram.installer'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'ru.lexa.naurgram.installer'
+        minSdk 28
+        targetSdk 36
+        versionCode project(':app').android.defaultConfig.versionCode
+        versionName project(':app').android.defaultConfig.versionName
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        encoding = 'UTF-8'
+        coreLibraryDesugaringEnabled true
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    sourceSets.main.assets.srcDir bundled
+
+    packaging {
+        // Leftovers of the libraries inside the LSPatch jar; none are used at run time.
+        resources.excludes += ['META-INF/**', 'org/bouncycastle/**', 'LICENSE']
+    }
+}
+
+def fetchLspatch = tasks.register('fetchLspatch') {
+    def out = lspatchDir.map { it.file('lspatch.jar') }
+    inputs.property('sha', lspatchSha)
+    outputs.file(out)
+    doLast {
+        def bytes = new URL(lspatchUrl).bytes
+        def sha = MessageDigest.getInstance('SHA-256').digest(bytes).encodeHex().toString()
+        if (sha != lspatchSha) throw new GradleException("LSPatch checksum mismatch: $sha")
+        out.get().asFile.bytes = bytes
+    }
+}
+
+// D8 rejects a jar that holds both classes and .dex files, so they are split:
+// classes are compiled in, the files LSPatch reads at run time go to assets.
+def lspatchClasses = tasks.register('lspatchClasses', Jar) {
+    from(zipTree(fetchLspatch.map { it.outputs.files.singleFile })) { include '**/*.class' }
+    destinationDirectory = lspatchDir
+    archiveFileName = 'lspatch-classes.jar'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    exclude 'META-INF/versions/**', 'module-info.class'
+}
+
+def bundleAssets = tasks.register('bundleAssets', Sync) {
+    dependsOn ':app:assembleDebug'
+    into bundled
+    from(zipTree(fetchLspatch.map { it.outputs.files.singleFile })) {
+        // public.xml holds Android's attribute ids; without it LSPatch writes a broken manifest.
+        include 'assets/lspatch/**', 'assets/public.xml'
+        eachFile { path = path.substring('assets/'.length()) }
+        includeEmptyDirs = false
+    }
+    from(project(':app').layout.buildDirectory.file('outputs/apk/debug/app-debug.apk')) {
+        rename { 'ru.lexa.igmod.apk' }
+    }
+}
+tasks.named('preBuild') { dependsOn bundleAssets }
+
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs_nio:2.1.5'
+    implementation files(lspatchClasses)
+}

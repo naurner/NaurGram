@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Naurgram Installer</string>
+    <string name="title">Naurgram</string>
+
+    <string name="s_found">Instagram %s found. Everything is ready.</string>
+    <string name="s_none">Instagram %s is needed. Download it, then choose the file here.</string>
+    <string name="s_other">You have Instagram %1$s. The mod needs version %2$s: download it, then choose the file here.</string>
+    <string name="s_foreign">The installed Instagram is already modified by something else. Download the original %s, then choose the file here.</string>
+    <string name="s_uninstall">Naurgram is ready. Now remove the regular Instagram: Android does not allow both. Unsent drafts will be lost, your account stays.</string>
+    <string name="s_install">Naurgram is ready. Confirm the installation.</string>
+    <string name="s_update">Naurgram is installed. An update to %s is available. You will stay logged in.</string>
+    <string name="s_done">Naurgram %s is installed. Log in, open your profile and hold the ≡ button to see the settings. Turn off auto-update for Instagram in Google Play.</string>
+    <string name="s_cpu">This phone is not supported: a 64-bit ARM processor is needed.</string>
+    <string name="s_system">Instagram is built into this phone\'s firmware, so it cannot be replaced by Naurgram.</string>
+
+    <string name="b_install">Install Naurgram</string>
+    <string name="b_uninstall">Remove regular Instagram</string>
+    <string name="b_confirm">Install</string>
+    <string name="b_update">Update</string>
+    <string name="b_open">Open Naurgram</string>
+    <string name="b_download">Download Instagram %s</string>
+    <string name="b_pick">Choose a downloaded file</string>
+    <string name="b_again">Ask again</string>
+    <string name="b_reset">Start over</string>
+
+    <string name="p_copy">Reading Instagram</string>
+    <string name="p_verify">Checking the signature</string>
+    <string name="p_patch">Adding the mod</string>
+    <string name="p_install">Installing</string>
+    <string name="keep_open">Keep this screen open. It takes about a minute.</string>
+
+    <string name="e_zip">This file is not an Instagram APK, .apks, .xapk or .apkm.</string>
+    <string name="e_package">This is a different app, not Instagram.</string>
+    <string name="e_version">This is Instagram %1$s. Version %2$s is needed.</string>
+    <string name="e_abi">This Instagram is for a different processor. Download the arm64-v8a version.</string>
+    <string name="e_splits">This file is only a part of Instagram. Download the full bundle (.apkm, .xapk or .apks).</string>
+    <string name="e_verifier">Google Play Protect rejected the installation.</string>
+    <string name="e_signature">This file is not signed by Instagram: it was modified. Download the original.</string>
+    <string name="e_space">Not enough space: free up %s and try again.</string>
+    <string name="e_conflict">Android says another Instagram is still installed. Check work profile, second space and cloned apps, and remove it there too.</string>
+    <string name="e_blocked">The phone blocked the installation. Allow installs from Naurgram Installer and try again.</string>
+    <string name="e_cancelled">Installation was cancelled.</string>
+    <string name="e_generic">Something went wrong: %s</string>
+    <string name="e_no_browser">No browser found. Open this address: %s</string>
+
+    <string name="warning">Unofficial, not affiliated with Meta. Mods break Instagram\'s rules and your account may be banned, so use a spare one.</string>
+</resources>

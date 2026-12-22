@@ -46,7 +46,12 @@ def main():
                     for n in names:
                         if n.lower().endswith(".apk"):
                             # Only the file name is used, so paths in the zip cannot escape src.
-                            (src / Path(n.replace("\\", "/")).name).write_bytes(z.read(n))
+                            name = Path(n.replace("\\", "/")).name
+                            # LSPatch tells splits from the main APK by the "split_" prefix,
+                            # which .xapk files lack (config.arm64_v8a.apk).
+                            if name.startswith("config."):
+                                name = "split_" + name
+                            (src / name).write_bytes(z.read(n))
         except zipfile.BadZipFile:
             sys.exit("%s is not a valid APK bundle" % a.instagram)
         apks = sorted(src.glob("*.apk"))

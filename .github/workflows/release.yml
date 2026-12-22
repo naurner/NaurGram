@@ -16,7 +16,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.14"
-      - run: gradle :app:assembleDebug
+      - run: gradle :installer:assembleDebug
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -24,5 +24,6 @@ jobs:
         run: |
           mkdir dist
           cp app/build/outputs/apk/debug/app-debug.apk "dist/naurgram-module-$TAG.apk"
+          cp installer/build/outputs/apk/debug/installer-debug.apk "dist/naurgram-installer-$TAG.apk"
           cp tools/make-apks.py dist/
           gh release create "$TAG" dist/* --title "Naurgram $TAG" --notes-file "docs/releases/$TAG.md"

@@ -56,19 +56,29 @@ Some hooks find their targets at runtime with [DexKit](https://github.com/LuckyP
 
 ## Build
 
-You need JDK 17+, the Android SDK (platform 36) and Gradle 8.13+.
+You need JDK 21+, the Android SDK (platform 36) and Gradle 8.13+.
 
 ```sh
-gradle :app:assembleDebug
+gradle :installer:assembleDebug
 ```
 
-The module is written to `app/build/outputs/apk/debug/app-debug.apk`. GitHub Actions also builds it on every push; look for the `naurgram-module` artifact.
+This builds both the module (`app/build/outputs/apk/debug/app-debug.apk`) and the installer that contains it (`installer/build/outputs/apk/debug/installer-debug.apk`). LSPatch is downloaded during the build and checked against a fixed SHA-256. GitHub Actions also builds both on every push.
 
 ## Install
 
-You build one `naurgram.apks` file from your own copy of Instagram, then install it with a split APK installer. A ready-made `.apks` is not provided, because it would contain Meta's code.
+**On the phone, no computer needed**
 
-**On a computer**
+1. Download `naurgram-installer-*.apk` from [Releases](https://github.com/naurner/NaurGram/releases/latest) and open it. Allow installs from your browser if Android asks.
+2. Tap **Install Naurgram**. If you do not have Instagram 460 or 453, the app opens APKMirror instead: download the full bundle (`.apkm`) of version **460.0.0.45.74** for arm64-v8a, come back and tap **Choose a downloaded file**.
+3. Confirm Android's prompts: remove the regular Instagram (unsent drafts will be lost), then install the new one.
+4. Log in, open your profile and long-press **≡** to see the mod settings.
+
+Turn off automatic updates for Instagram in Google Play. To update the mod, install a newer installer and tap **Update**; you stay logged in. If Android refuses to install the newer installer, uninstall the old one first: it stores nothing you need.
+
+What the installer does: it takes your own copy of Instagram, checks that it is signed by Meta, adds the module with [LSPatch](https://github.com/JingMatrix/LSPatch) on the phone and hands the result to Android. It has no internet permission. Instagram itself is not included, because that is Meta's code. You need a 64-bit ARM phone and about 800 MB of free space.
+
+<details>
+<summary><b>On a computer instead</b></summary>
 
 1. Download `naurgram-module-*.apk` and `make-apks.py` from [Releases](https://github.com/naurner/NaurGram/releases/latest).
 2. Get Instagram **460.0.0.45.74** (or 453.0.0.55.79) as `.apks`, `.xapk` or `.apkm`, matching your phone's CPU (usually arm64-v8a).
@@ -80,16 +90,9 @@ You build one `naurgram.apks` file from your own copy of Instagram, then install
    ```
 
    This creates `naurgram.apks`. Do not share this file.
+5. Uninstall the official Instagram on the phone, copy `naurgram.apks` there and install it with [SAI (Split APKs Installer)](https://github.com/Aefyr/SAI). Or unzip it and use USB: `adb install-multiple *.apk` (in PowerShell: `adb install-multiple (Get-ChildItem *.apk).FullName`).
 
-**On the phone**
-
-5. Uninstall the official Instagram. The signatures differ, so it cannot be updated in place. Unsaved drafts will be lost.
-6. Copy `naurgram.apks` to the phone and open it with [SAI (Split APKs Installer)](https://github.com/Aefyr/SAI): **Install APKs** → choose the file → **Install**. Allow installs from this source if Android asks.
-7. Log in, open your profile and long-press **≡** to see the mod settings.
-
-Without SAI, unzip `naurgram.apks` and install over USB: `adb install-multiple *.apk` (in PowerShell: `adb install-multiple (Get-ChildItem *.apk).FullName`).
-
-To update, build a new `naurgram.apks` and install it over the old one. Turn off automatic updates for Instagram in Google Play.
+</details>
 
 ## Contributing
 
@@ -118,7 +121,16 @@ Naurgram: Xposed-модуль для Instagram. Незаметный просм�
 
 - Работает с версиями Instagram **460.0.0.45.74** и **453.0.0.55.79**, рут не нужен.
 - Настройки: удерживайте кнопку **≡** в своём профиле.
-- Готового Instagram здесь нет: файл `naurgram.apks` вы собираете сами из своей копии.
-- Установка: скачайте модуль и `make-apks.py` из [Releases](https://github.com/naurner/NaurGram/releases/latest), Instagram 460 или 453 (`.apks`, `.xapk` или `.apkm`) и `.jar` от [LSPatch](https://github.com/JingMatrix/LSPatch/releases). Запустите `python make-apks.py instagram.apks naurgram-module.apk lspatch.jar`, удалите обычный Instagram и установите `naurgram.apks` через [SAI](https://github.com/Aefyr/SAI).
+- Готового Instagram здесь нет: установщик встраивает мод в вашу собственную копию прямо на телефоне.
+- Нужен телефон с 64-битным процессором ARM и около 800 МБ свободного места.
 - Моды нарушают правила Instagram, **аккаунт могут ограничить или заблокировать**. Используйте запасной.
 - Не сохраняйте и не распространяйте чужие личные фото и переписку без согласия.
+
+### Установка
+
+1. Скачайте `naurgram-installer-*.apk` из [Releases](https://github.com/naurner/NaurGram/releases/latest) и откройте его. Компьютер не нужен.
+2. Нажмите **Установить Naurgram**. Если Instagram 460 или 453 у вас нет, приложение откроет APKMirror: скачайте полный набор (`.apkm`) версии **460.0.0.45.74** для arm64-v8a, вернитесь и нажмите **Выбрать скачанный файл**.
+3. Подтвердите запросы Android: удалить обычный Instagram (неотправленные черновики пропадут) и установить новый.
+4. Войдите в аккаунт, откройте профиль и удерживайте кнопку **≡**.
+
+В Google Play отключите автообновление Instagram. Чтобы обновить мод, установите новый установщик и нажмите **Обновить**, входить заново не придётся. Если новый установщик не ставится поверх старого, сначала удалите старый.

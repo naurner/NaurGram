@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Установщик Naurgram</string>
+    <string name="title">Naurgram</string>
+
+    <string name="s_found">Instagram %s найден. Всё готово.</string>
+    <string name="s_none">Нужен Instagram %s. Скачайте его и выберите файл здесь.</string>
+    <string name="s_other">У вас Instagram %1$s. Моду нужна версия %2$s: скачайте её и выберите файл здесь.</string>
+    <string name="s_foreign">Установленный Instagram уже изменён чем-то другим. Скачайте оригинальный %s и выберите файл здесь.</string>
+    <string name="s_uninstall">Naurgram готов. Теперь удалите обычный Instagram: вместе Android их не поставит. Неотправленные черновики пропадут, аккаунт останется.</string>
+    <string name="s_install">Naurgram готов. Подтвердите установку.</string>
+    <string name="s_update">Naurgram установлен. Есть обновление до %s. Входить заново не придётся.</string>
+    <string name="s_done">Naurgram %s установлен. Войдите в аккаунт, откройте профиль и удерживайте кнопку ≡, чтобы увидеть настройки. В Google Play отключите автообновление Instagram.</string>
+    <string name="s_cpu">Этот телефон не подходит: нужен 64-битный процессор ARM.</string>
+    <string name="s_system">Instagram встроен в прошивку этого телефона, заменить его на Naurgram нельзя.</string>
+
+    <string name="b_install">Установить Naurgram</string>
+    <string name="b_uninstall">Удалить обычный Instagram</string>
+    <string name="b_confirm">Установить</string>
+    <string name="b_update">Обновить</string>
+    <string name="b_open">Открыть Naurgram</string>
+    <string name="b_download">Скачать Instagram %s</string>
+    <string name="b_pick">Выбрать скачанный файл</string>
+    <string name="b_again">Спросить ещё раз</string>
+    <string name="b_reset">Начать заново</string>
+
+    <string name="p_copy">Читаю Instagram</string>
+    <string name="p_verify">Проверяю подпись</string>
+    <string name="p_patch">Встраиваю мод</string>
+    <string name="p_install">Устанавливаю</string>
+    <string name="keep_open">Не закрывайте этот экран. Это займёт около минуты.</string>
+
+    <string name="e_zip">Это не Instagram в формате APK, .apks, .xapk или .apkm.</string>
+    <string name="e_package">Это другое приложение, не Instagram.</string>
+    <string name="e_version">Это Instagram %1$s, а нужна версия %2$s.</string>
+    <string name="e_abi">Этот Instagram для другого процессора. Скачайте версию arm64-v8a.</string>
+    <string name="e_splits">Это только часть Instagram. Скачайте полный набор (.apkm, .xapk или .apks).</string>
+    <string name="e_verifier">Google Play Защита отклонила установку.</string>
+    <string name="e_signature">Файл не подписан Instagram: его изменили. Скачайте оригинал.</string>
+    <string name="e_space">Не хватает места: освободите %s и попробуйте снова.</string>
+    <string name="e_conflict">Android видит ещё один Instagram. Проверьте рабочий профиль, второе пространство и клоны приложений и удалите его и там.</string>
+    <string name="e_blocked">Телефон заблокировал установку. Разрешите установку из «Установщика Naurgram» и попробуйте снова.</string>
+    <string name="e_cancelled">Установка отменена.</string>
+    <string name="e_generic">Не получилось: %s</string>
+    <string name="e_no_browser">Браузер не найден. Откройте этот адрес: %s</string>
+
+    <string name="warning">Неофициальный проект, с Meta не связан. Моды нарушают правила Instagram, аккаунт могут заблокировать. Используйте запасной.</string>
+</resources>
