@@ -16,7 +16,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-VERSION = "453.0.0.55.79"
+VERSION = "460.0.0.45.74 or 453.0.0.55.79"
 
 
 def main():

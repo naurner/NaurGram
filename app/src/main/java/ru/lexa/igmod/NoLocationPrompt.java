@@ -24,7 +24,7 @@ final class NoLocationPrompt {
 
     static boolean install(ClassLoader loader) {
         try {
-            XposedBridge.hookAllMethods(XposedHelpers.findClass("X.0cQ2", loader), "onCreateView",
+            XposedBridge.hookAllMethods(XposedHelpers.findClass(V.c("X.0cQ2"), loader), "onCreateView",
                     new XC_MethodHook() {
                         @Override
                         protected void afterHookedMethod(MethodHookParam param) {
@@ -57,7 +57,7 @@ final class NoLocationPrompt {
 
     private static void installNdx(ClassLoader loader) {
         try {
-            XposedBridge.hookAllMethods(XposedHelpers.findClass("X.0P90", loader), "onCreateView",
+            XposedBridge.hookAllMethods(XposedHelpers.findClass(V.c("X.0P90"), loader), "onCreateView",
                     new XC_MethodHook() {
                         @Override
                         protected void afterHookedMethod(MethodHookParam param) {
@@ -103,7 +103,7 @@ final class NoLocationPrompt {
         try {
             Object flow = XposedHelpers.getObjectField(fragment, "A00");
             if (flow != null) {
-                XposedHelpers.callMethod(flow, "Ew4", 1);
+                XposedHelpers.callMethod(flow, V.m("X.0rNc", "Ew4"), 1);
                 ModuleEntry.Log.i("no-location-prompt: skipped");
                 return;
             }

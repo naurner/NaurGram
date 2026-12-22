@@ -59,6 +59,8 @@ public class ModuleEntry implements IXposedHookLoadPackage, IXposedHookZygoteIni
         Log.i("loaded into " + lpparam.packageName
                 + " (processName=" + lpparam.processName + ")");
 
+        V.init(lpparam.classLoader);
+
         // Надпись Naurgram и, в копии, имена провайдеров -- до старта приложения:
         // провайдеры запрашиваются уже из Application.onCreate.
         Log.i("feature branding: " + (Branding.install(lpparam.packageName) ? "ON" : "FAILED"));

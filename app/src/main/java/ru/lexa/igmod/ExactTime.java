@@ -115,7 +115,7 @@ final class ExactTime {
         for (Method m : c.getDeclaredMethods()) {
             Class<?>[] p = m.getParameterTypes();
             if (!Modifier.isStatic(m.getModifiers()) || m.getReturnType() != String.class || p.length != 10
-                    || p[0] != Resources.class || p[3] != Integer.class
+                    || p[0] != Resources.class || (p[3] != Integer.class && p[3] != c)
                     || p[4] != double.class || p[5] != double.class) {
                 continue;
             }

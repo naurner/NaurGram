@@ -38,11 +38,11 @@ final class ViewOnceSaver {
 
     private static final String CONTROLLER =
             "instagram.features.direct.visual.internal.DirectVisualMessageViewerController";
-    private static final String CURRENT_ITEM = "A0V";
+    private static final String CURRENT_ITEM = V.f("DirectVisualMessageViewerController", "A0V");
     private static final String TAG = "igmod-save";
 
     /** Таймер показа фото (X.0KTj в 453): A04/A05 -- старт, A02 -- продолжить, A0B -- слушатель. */
-    private static final String PHOTO_TIMER = "X.0KTj";
+    private static final String PHOTO_TIMER = V.c("X.0KTj");
 
     static boolean install(ClassLoader loader) {
         boolean secure = installNoSecure();
@@ -63,16 +63,16 @@ final class ViewOnceSaver {
      * Свой пункт делаем с действием "none" (в меню сообщений его нет): по нему
      * узнаём своё нажатие. Добавляем сообщениям с Media (фото, видео) и голосовым.
      */
-    private static final String INTERACTOR = "X.0QzM";
-    private static final String MENU = "X.0PmR";
-    private static final String ACTION = "X.0N1B";
+    private static final String INTERACTOR = V.c("X.0QzM");
+    private static final String MENU = V.c("X.0PmR");
+    private static final String ACTION = V.c("X.0N1B");
     private static final String ITEM =
             "com.instagram.direct.messagethread.interaction.longpressaction.LongPressActionData";
     private static final String MENU_LABEL = "Скачать";
     /** Контроллер открытого меню (MessageActionsController): A0Q -- UserSession, A0U -- чат, A0T.A08.A00 -- id. */
-    private static final String MENU_CONTROLLER = "X.0pSq";
+    private static final String MENU_CONTROLLER = V.c("X.0pSq");
     /** Хранилище сообщений: X.00NM.A00(UserSession).CpP(чат, id). */
-    private static final String MESSAGE_STORE = "X.00NM";
+    private static final String MESSAGE_STORE = V.c("X.00NM");
     private static final ThreadLocal<Object> menuMedia = new ThreadLocal<>();
 
     private static boolean installMessageMenu(ClassLoader loader) {
@@ -86,9 +86,9 @@ final class ViewOnceSaver {
                 return false;
             }
             final java.lang.reflect.Constructor<?> newItem = itemClass.getDeclaredConstructors()[0];
-            final Object style = XposedHelpers.findClass("X.0MVR", loader).getField("A0B").get(null);
+            final Object style = XposedHelpers.findClass(V.c("X.0MVR"), loader).getField("A0B").get(null);
 
-            XposedBridge.hookAllMethods(interactor, "Has", new XC_MethodHook() {
+            XposedBridge.hookAllMethods(interactor, V.m("X.0QzM", "Has"), new XC_MethodHook() {
                 @Override
                 protected void beforeHookedMethod(MethodHookParam param) {
                     boolean on = ModSettings.on(ModSettings.VIEW_ONCE) || ModSettings.on(ModSettings.DOWNLOAD);
@@ -103,7 +103,7 @@ final class ViewOnceSaver {
                 }
             });
 
-            XposedBridge.hookAllMethods(XposedHelpers.findClass(MENU, loader), "A03", new XC_MethodHook() {
+            XposedBridge.hookAllMethods(XposedHelpers.findClass(MENU, loader), V.m("X.0PmR", "A03"), new XC_MethodHook() {
                 @Override
                 @SuppressWarnings("unchecked")
                 protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
@@ -136,7 +136,7 @@ final class ViewOnceSaver {
 
             // Нажатие на пункт: X.0pSq.A02(LongPressActionData, контроллер меню, String).
             // На "none" Instagram ничего не делает и просто закрывает меню.
-            XposedBridge.hookAllMethods(XposedHelpers.findClass(MENU_CONTROLLER, loader), "A02",
+            XposedBridge.hookAllMethods(XposedHelpers.findClass(MENU_CONTROLLER, loader), V.m("X.0pSq", "A02"),
                     new XC_MethodHook() {
                         @Override
                         protected void beforeHookedMethod(MethodHookParam param) {
@@ -198,13 +198,13 @@ final class ViewOnceSaver {
     /** Модель сообщения, на котором открыто меню. */
     private static Object menuMessage(Object controller) {
         try {
-            Object session = XposedHelpers.getObjectField(controller, "A0Q");
-            Object thread = XposedHelpers.getObjectField(controller, "A0U");
+            Object session = XposedHelpers.getObjectField(controller, V.f("X.0pSq", "A0Q"));
+            Object thread = XposedHelpers.getObjectField(controller, V.f("X.0pSq", "A0U"));
             Object id = XposedHelpers.getObjectField(XposedHelpers.getObjectField(
-                    XposedHelpers.getObjectField(controller, "A0T"), "A08"), "A00");
+                    XposedHelpers.getObjectField(controller, V.f("X.0pSq", "A0T")), "A08"), V.f("MessageIdentifier", "A00"));
             Object store = XposedHelpers.callStaticMethod(
                     XposedHelpers.findClass(MESSAGE_STORE, controller.getClass().getClassLoader()), "A00", session);
-            return XposedHelpers.callMethod(store, "CpP", thread, id);
+            return XposedHelpers.callMethod(store, V.m("X.00NM", "CpP"), thread, id);
         } catch (Throwable t) {
             ModuleEntry.Log.e("view-once: menu media lookup failed", t);
             return null;
@@ -222,7 +222,8 @@ final class ViewOnceSaver {
     /** Media сообщения через хранилище сообщений чата, или null. */
     private static Object messageModel(Object interactor, Object message) {
         try {
-            Object id = XposedHelpers.getObjectField(XposedHelpers.callMethod(message, "CpZ"), "A00");
+            Object id = XposedHelpers.getObjectField(XposedHelpers.callMethod(message, V.m("X.0WAH", "CpZ")),
+                    V.f("MessageIdentifier", "A00"));
             Object store = XposedHelpers.getObjectField(interactor, "A0l");
             Object session = XposedHelpers.getObjectField(interactor, "A02");
             return XposedHelpers.callMethod(store, "A01", session, id, "igmod");
@@ -300,7 +301,7 @@ final class ViewOnceSaver {
                     @Override
                     protected void beforeHookedMethod(MethodHookParam param) {
                         if (!ModSettings.on(ModSettings.VIEW_ONCE)
-                                || !controller.isInstance(XposedHelpers.getObjectField(param.thisObject, "A0B"))) {
+                                || !controller.isInstance(XposedHelpers.getObjectField(param.thisObject, V.f("X.0KTj", "A0B")))) {
                             return;
                         }
                         if (autoStart >= 0) {

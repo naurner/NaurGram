@@ -36,14 +36,14 @@ final class ProfileExtras {
     private ProfileExtras() {
     }
 
-    private static final String COMMENT_MENU = "X.0IGm";
-    private static final String POPUP = "X.0G37";
-    private static final String POPUP_ITEM = "X.0dzy";
-    private static final String POPUP_LISTENER = "X.0ulO";
-    private static final String USER_DATA = "X.02af";
-    private static final String BIO = "A70";
-    private static final String FOLLOWED_BY = "A2H";
-    private static final String RELATIONSHIP = "A1A";
+    private static final String COMMENT_MENU = V.c("X.0IGm");
+    private static final String POPUP = V.c("X.0G37");
+    private static final String POPUP_ITEM = V.c("X.0dzy");
+    private static final String POPUP_LISTENER = V.c("X.0ulO");
+    private static final String USER_DATA = V.c("X.02af");
+    private static final String BIO = V.f("X.02af", "A70");
+    private static final String FOLLOWED_BY = V.f("X.02af", "A2H");
+    private static final String RELATIONSHIP = V.f("X.02af", "A1A");
     private static final String BIO_VIEW = "profile_user_info_compose_view";
     private static final String TITLE_VIEW = "action_bar_title";
     private static final String LABEL_TAG = "igmod-follows-you";
@@ -85,7 +85,7 @@ final class ProfileExtras {
                     menuMedia.remove();
                 }
             });
-            XposedBridge.hookAllMethods(XposedHelpers.findClass(POPUP, loader), "A09", new XC_MethodHook() {
+            XposedBridge.hookAllMethods(XposedHelpers.findClass(POPUP, loader), V.m("X.0G37", "A09"), new XC_MethodHook() {
                 @Override
                 @SuppressWarnings("unchecked")
                 protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
@@ -95,15 +95,13 @@ final class ProfileExtras {
                     List<Object> items = (List<Object>) param.args[0];
                     final List<MediaUrls.Url> urls = menuMedia.get();
                     if (urls != null) {
-                        items.add(0, newItem.newInstance(null, icon("instagram_download_pano_outline_24"),
-                                listener(loader, listener, () -> MediaDownload.download(urls, null)),
-                                null, L.t("Скачать"), null, false, false, true, false, false, false));
+                        items.add(0, menuItem(newItem, "instagram_download_pano_outline_24",
+                                listener(loader, listener, () -> MediaDownload.download(urls, null)), "Скачать"));
                     }
                     final String text = menuComment.get();
                     if (text != null && !text.isEmpty()) {
-                        items.add(0, newItem.newInstance(null, icon("instagram_copy_pano_outline_24"),
-                                listener(loader, listener, () -> MediaDownload.copy(text)),
-                                null, L.t("Копировать"), null, false, false, true, false, false, false));
+                        items.add(0, menuItem(newItem, "instagram_copy_pano_outline_24",
+                                listener(loader, listener, () -> MediaDownload.copy(text)), "Копировать"));
                     }
                 }
             });
@@ -114,16 +112,29 @@ final class ProfileExtras {
         }
     }
 
+    /** Пункт меню: (Drawable, Drawable, listener, Integer, String, String, boolean x6 в 453 или x4 в 460). */
+    private static Object menuItem(Constructor<?> newItem, String icon, Object listener, String label) throws Exception {
+        Object[] args = new Object[newItem.getParameterTypes().length];
+        java.util.Arrays.fill(args, 6, args.length, false);
+        args[1] = icon(icon);
+        args[2] = listener;
+        args[4] = L.t(label);
+        args[8] = true;
+        return newItem.newInstance(args);
+    }
+
     /** Обработчик пункта меню (X.0ulO): FGV() -- нажатие, C3d() -- закрыть меню. */
     private static Object listener(ClassLoader loader, Class<?> type, Runnable action) {
         return Proxy.newProxyInstance(loader, new Class<?>[]{type},
                 (proxy, m, a) -> {
+                    if (m.getName().equals(V.m("X.0ulO", "FGV"))) {
+                        action.run();
+                        return null;
+                    }
+                    if (m.getName().equals(V.m("X.0ulO", "C3d"))) {
+                        return true;
+                    }
                     switch (m.getName()) {
-                        case "FGV":
-                            action.run();
-                            return null;
-                        case "C3d":
-                            return true;
                         case "hashCode":
                             return System.identityHashCode(proxy);
                         case "equals":
@@ -184,7 +195,7 @@ final class ProfileExtras {
                     continue;
                 }
                 if (depth >= 5 || !(name.startsWith("X.") || name.startsWith("com.instagram."))
-                        || name.contains("User") || name.contains("Session") || name.contains("Cache")) {
+                        || MediaUrls.skipped(name, new String[]{"User", "Session", "Cache"})) {
                     continue;
                 }
                 for (Class<?> k = o.getClass(); k != null && k != Object.class; k = k.getSuperclass()) {
@@ -251,6 +262,10 @@ final class ProfileExtras {
     /** Текст комментария из его состояния (X.0IkW): поле с X.0AJg, у него Dom(). */
     private static String commentText(Object state) {
         try {
+            if (V.is460()) {
+                // Самого комментария в состоянии больше нет, только его текст (X.0Ch7.A0Q).
+                return (String) XposedHelpers.getObjectField(state, "A0Q");
+            }
             for (Field f : state.getClass().getDeclaredFields()) {
                 if (f.getType().getName().equals(MediaDownload.CAPTION_CLASS)) {
                     f.setAccessible(true);
@@ -460,7 +475,7 @@ final class ProfileExtras {
         try {
             Object rel = XposedHelpers.getObjectField(data, RELATIONSHIP);
             if (rel != null) {
-                Object map = XposedHelpers.callMethod(rel, "Hhj");
+                Object map = XposedHelpers.callMethod(rel, V.m("RelationshipInfoDict", "Hhj"));
                 if (map instanceof java.util.Map) {
                     return ((java.util.Map<?, ?>) map).get("followed_by");
                 }

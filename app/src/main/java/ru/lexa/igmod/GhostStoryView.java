@@ -76,6 +76,9 @@ final class GhostStoryView {
 
         int hooked = 0;
         for (MethodData md : found) {
+            if (!md.isMethod()) {
+                continue; // в 460 строка есть и в статическом инициализаторе
+            }
             if (hookOne(md, loader)) {
                 hooked++;
             }

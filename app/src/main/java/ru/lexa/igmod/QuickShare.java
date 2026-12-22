@@ -54,7 +54,7 @@ final class QuickShare {
 
     private static final String SHEET = "instagram.features.direct.fragment.sharesheet.DirectShareSheetFragment";
     private static final String TARGET = "com.instagram.model.direct.DirectShareTarget";
-    private static final String ADAPTER = "X.0K0n";
+    private static final String ADAPTER = V.c("X.0K0n");
     private static final Set<String> SHARE_DESCRIPTIONS = new HashSet<>(Arrays.asList(
             "Поделиться", "Отправить", "Share", "Send"));
     private static final String[] SHARE_PREFIXES = {"Отправить публикацию", "Send post", "Поделиться.", "Share."};
@@ -64,6 +64,10 @@ final class QuickShare {
     private static final int RANKED = 24;
     /** Версия подписей: 2 -- название группы из A0K/A0L, фото группы A03. */
     private static final int LABELS_VERSION = 3;
+
+    /** Поля PendingRecipient: имя и ник. */
+    private static final String FULL_NAME = V.f("PendingRecipient", "A0C");
+    private static final String USERNAME = V.f("PendingRecipient", "A0F");
 
     private static Method send;
     private static Class<?> targetClass;
@@ -86,7 +90,7 @@ final class QuickShare {
             targetClass = XposedHelpers.findClass(TARGET, cl);
             for (Method m : sheet.getDeclaredMethods()) {
                 Class<?>[] p = m.getParameterTypes();
-                if (m.getName().equals("GGU") && p.length == 5 && p[0] == targetClass && p[1] == String.class) {
+                if (m.getName().equals(V.m("DirectShareSheetFragment", "GGU")) && p.length == 5 && p[0] == targetClass && p[1] == String.class) {
                     send = m;
                 }
             }
@@ -201,7 +205,7 @@ final class QuickShare {
             Method fill = null;
             for (Method m : adapter.getDeclaredMethods()) {
                 Class<?>[] p = m.getParameterTypes();
-                if (m.getName().equals("A0l") && p.length == 7 && p[0] == List.class && p[6] == boolean.class) {
+                if (m.getName().equals(V.m("X.0K0n", "A0l")) && p.length == 7 && p[0] == List.class && p[6] == boolean.class) {
                     fill = m;
                 }
             }
@@ -721,8 +725,8 @@ final class QuickShare {
 
     private static void hookBinder(ClassLoader cl) {
         try {
-            Class<?> binder = XposedHelpers.findClass("X.0PmN", cl);
-            final Class<?> holder = XposedHelpers.findClass("X.0O4E", cl);
+            Class<?> binder = XposedHelpers.findClass(V.c("X.0PmN"), cl);
+            final Class<?> holder = XposedHelpers.findClass(V.c("X.0O4E"), cl);
             int n = XposedBridge.hookAllMethods(binder, "A04", new XC_MethodHook() {
                 @Override
                 protected void afterHookedMethod(MethodHookParam param) {
@@ -959,8 +963,8 @@ final class QuickShare {
         try {
             List<?> r = (List<?>) XposedHelpers.getObjectField(target, "A0R");
             if (r != null && r.size() == 1) {
-                String full = (String) XposedHelpers.callMethod(r.get(0), "CLC");
-                String user = (String) XposedHelpers.callMethod(r.get(0), "E1o");
+                String full = (String) XposedHelpers.getObjectField(r.get(0), FULL_NAME);
+                String user = (String) XposedHelpers.getObjectField(r.get(0), USERNAME);
                 boolean named = full != null && full.matches("(?s).*[\\p{L}\\p{N}].*");
                 if (named && user != null && !user.isEmpty()) {
                     return full.trim() + " (@" + user + ")";
@@ -1001,8 +1005,8 @@ final class QuickShare {
             StringBuilder full = new StringBuilder();
             StringBuilder users = new StringBuilder();
             for (Object p : r) {
-                String u = (String) XposedHelpers.getObjectField(p, "A0F");
-                String n = (String) XposedHelpers.getObjectField(p, "A0C");
+                String u = (String) XposedHelpers.getObjectField(p, USERNAME);
+                String n = (String) XposedHelpers.getObjectField(p, FULL_NAME);
                 if (n == null || n.isEmpty()) {
                     n = u;
                 }
@@ -1039,8 +1043,8 @@ final class QuickShare {
             }
             List<String> names = new ArrayList<>();
             for (Object p : r) {
-                String full = (String) XposedHelpers.callMethod(p, "CLC");
-                String user = (String) XposedHelpers.callMethod(p, "E1o");
+                String full = (String) XposedHelpers.getObjectField(p, FULL_NAME);
+                String user = (String) XposedHelpers.getObjectField(p, USERNAME);
                 String n = full != null && full.matches("(?s).*[\\p{L}\\p{N}].*")
                         ? full.trim().split("\\s+")[0] : user;
                 if (n != null && !n.isEmpty()) {
@@ -1086,8 +1090,8 @@ final class QuickShare {
             org.json.JSONArray a = new org.json.JSONArray();
             List<?> r = (List<?>) XposedHelpers.getObjectField(target, "A0R");
             if (r != null && r.size() == 1) {
-                String full = (String) XposedHelpers.callMethod(r.get(0), "CLC");
-                String user = (String) XposedHelpers.callMethod(r.get(0), "E1o");
+                String full = (String) XposedHelpers.getObjectField(r.get(0), FULL_NAME);
+                String user = (String) XposedHelpers.getObjectField(r.get(0), USERNAME);
                 if (full != null && !full.trim().isEmpty()) {
                     a.put(full.trim());
                 }

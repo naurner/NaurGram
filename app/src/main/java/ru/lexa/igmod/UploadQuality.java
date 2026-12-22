@@ -39,8 +39,8 @@ final class UploadQuality {
     }
 
     private static final String ANCHOR = "dev_options_image_upload_quality_override_enabled";
-    private static final String OVERRIDE_ENABLED = "A0e";
-    private static final String QUALITY = "A0C";
+    private static final String OVERRIDE_ENABLED = V.m("X.06Fa", "A0e");
+    private static final String QUALITY = V.m("X.06Fa", "A0C");
     static final int JPEG_QUALITY = 100;
 
     static boolean install(DexKitBridge bridge, ClassLoader loader) {

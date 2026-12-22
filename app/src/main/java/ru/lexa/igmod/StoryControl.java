@@ -21,7 +21,7 @@ final class StoryControl {
     private StoryControl() {
     }
 
-    private static final String FRAME_CALLBACK = "X.0ChZ";
+    private static final String FRAME_CALLBACK = V.c("X.0ChZ");
     private static final String DIRECT_VIEWER =
             "instagram.features.direct.visual.internal.DirectVisualMessageViewerController";
     private static final float STOP_AT = 0.999f;
@@ -75,10 +75,12 @@ final class StoryControl {
      * X.052J.run. Глушим вызовы от автоматики.
      */
     private static final String VIEWER = "instagram.features.stories.fragment.ReelViewerFragment";
-    private static final String[] AUTO_CALLERS = {VIEWER + ".A1d", "X.0MhT.F5y", "X.052J.run"};
+    private static final String[] AUTO_CALLERS = {VIEWER + "." + V.m("ReelViewerFragment", "A1d"),
+            V.c("X.0MhT.F5y"), V.c("X.052J.run")};
+    private static final String NEXT = V.m("ReelViewerFragment", "F31");
 
     private static void installNoAutoNext(ClassLoader loader) {
-        XposedBridge.hookAllMethods(XposedHelpers.findClass(VIEWER, loader), "F31", new XC_MethodHook() {
+        XposedBridge.hookAllMethods(XposedHelpers.findClass(VIEWER, loader), NEXT, new XC_MethodHook() {
             @Override
             protected void beforeHookedMethod(MethodHookParam param) {
                 if (!ModSettings.on(ModSettings.STORY_NO_ADVANCE)) {
@@ -89,7 +91,7 @@ final class StoryControl {
                     String c = e.getClassName();
                     if (c.startsWith("de.robv") || c.startsWith("org.matrix") || c.startsWith("LSPatch")
                             || c.startsWith("ru.lexa") || c.startsWith("java.lang.reflect")
-                            || (c.equals(VIEWER) && e.getMethodName().equals("F31"))) {
+                            || (c.equals(VIEWER) && e.getMethodName().equals(NEXT))) {
                         continue;
                     }
                     caller = c + "." + e.getMethodName();
@@ -113,14 +115,14 @@ final class StoryControl {
      * Поля таймера X.0KTj. Читаем строго из него: у сторис таймер -- подкласс
      * (X.0ChX) со своими полями A00/A01 других типов, они перекрывают родительские.
      */
-    private static final String TIMER = "X.0KTj";
+    private static final String TIMER = V.c("X.0KTj");
     private static Class<?> timer;
     private static final java.util.Map<String, java.lang.reflect.Field> fields = new java.util.HashMap<>();
 
     private static java.lang.reflect.Field f(String name) throws NoSuchFieldException {
         java.lang.reflect.Field field = fields.get(name);
         if (field == null) {
-            field = timer.getDeclaredField(name);
+            field = timer.getDeclaredField(V.f("X.0KTj", name));
             field.setAccessible(true);
             fields.put(name, field);
         }
@@ -132,7 +134,8 @@ final class StoryControl {
     /** Слушатель.G3W(Object, float) -- обновить полоску прогресса. */
     private static Method progressMethod(Object listener) throws NoSuchMethodException {
         if (progress == null || !progress.getDeclaringClass().isInstance(listener)) {
-            progress = XposedHelpers.findMethodBestMatch(listener.getClass(), "G3W", Object.class, float.class);
+            progress = XposedHelpers.findMethodBestMatch(listener.getClass(),
+                    V.m("ReelViewerFragment", "G3W"), Object.class, float.class);
         }
         return progress;
     }

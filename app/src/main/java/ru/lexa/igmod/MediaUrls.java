@@ -27,7 +27,8 @@ final class MediaUrls {
     private MediaUrls() {
     }
 
-    static final String MEDIA_CLASS = "com.instagram.feed.media.Media";
+    static final String MEDIA_CLASS = V.c("com.instagram.feed.media.Media");
+    static final String USER_CLASS = V.c("com.instagram.user.model.User");
 
     private static final int MAX_DEPTH = 7;
     private static final int MAX_OBJECTS = 6000;
@@ -42,6 +43,28 @@ final class MediaUrls {
             // загруженными постами. Туда заходить нельзя.
             "Cache", "Session", "Store",
     };
+
+    /** Models whose names lost their meaning in newer versions, with the name SKIP was written for. */
+    private static final String[][] RENAMED = {
+            {USER_CLASS, "User"},
+            {V.c("com.instagram.user.model.UserCache"), "UserCache"},
+            {V.c("com.instagram.feed.media.MediaCache"), "MediaCache"},
+    };
+
+    static boolean skipped(String name, String[] skipNames) {
+        for (String[] r : RENAMED) {
+            if (r[0].equals(name)) {
+                name = r[1];
+                break;
+            }
+        }
+        for (String s : skipNames) {
+            if (name.contains(s)) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     static final class Url {
         final String url;
@@ -169,14 +192,7 @@ final class MediaUrls {
                         || name.startsWith("com.facebook.litho."))) {
                     continue;
                 }
-                boolean skip = false;
-                for (String s : skipNames) {
-                    if (name.contains(s)) {
-                        skip = true;
-                        break;
-                    }
-                }
-                if (skip) {
+                if (skipped(name, skipNames)) {
                     continue;
                 }
                 for (Field f : fields(o.getClass())) {
@@ -195,7 +211,6 @@ final class MediaUrls {
         return null;
     }
 
-    static final String USER_CLASS = "com.instagram.user.model.User";
 
     /** Путь CDN у аватарок: t51.<число>-19 (у постов -15, у сторис -15/-16). */
     private static final java.util.regex.Pattern PROFILE_PIC =
@@ -376,10 +391,8 @@ final class MediaUrls {
             if (!(name.startsWith("X.") || name.startsWith("com.instagram."))) {
                 return;
             }
-            for (String s : SKIP) {
-                if (name.contains(s)) {
-                    return;
-                }
+            if (skipped(name, SKIP)) {
+                return;
             }
             for (Field f : fields(obj.getClass())) {
                 Class<?> t = f.getType();

@@ -82,7 +82,7 @@ final class MediaDownload {
      * карусели (A0I -- самый дальний просмотренный, A0C -- число слайдов).
      * Имена зашиты под 453; проверено листанием 1→3→2.
      */
-    static final String FEED_STATE_CLASS = "X.07sP";
+    static final String FEED_STATE_CLASS = V.c("X.07sP");
     private static final String FEED_STATE_INDEX = "A0A";
 
     /** Номер текущего слайда из объекта, держащего состояние поста; -1, если не нашли. */
@@ -229,12 +229,13 @@ final class MediaDownload {
         final Class<?> creator = creators.get(0).getInstance(loader);
         Class<?> option = download.getClass();
 
-        // A00(icon, Option, creator, CharSequence, ArrayList, boolean)
+        // 453: A00(icon, Option, creator, CharSequence, ArrayList, boolean)
+        // 460: A00(icon, Option, creator, X.0Y1Y, CharSequence, ArrayList, boolean)
         Method add = null;
         for (Method m : creator.getDeclaredMethods()) {
             Class<?>[] p = m.getParameterTypes();
-            if (p.length == 6 && p[1] == option && p[2] == creator
-                    && p[3] == CharSequence.class && p[4] == ArrayList.class) {
+            if (p.length >= 6 && p[1] == option && p[2] == creator
+                    && p[p.length - 3] == CharSequence.class && p[p.length - 2] == ArrayList.class) {
                 add = m;
             }
         }
@@ -243,13 +244,14 @@ final class MediaDownload {
             return false;
         }
         final Method addItem = add;
+        final int listAt = add.getParameterTypes().length - 2;
         XposedBridge.hookMethod(addItem, new XC_MethodHook() {
             @Override
             protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
                 if (injecting || !ModSettings.on(ModSettings.DOWNLOAD)) {
                     return;
                 }
-                Object list = param.args[4];
+                Object list = param.args[listAt];
                 if (injectedList.get() == list) {
                     // Свой DOWNLOAD уже первым пунктом; родной дубль не нужен.
                     if (param.args[1] == download) {
@@ -267,8 +269,12 @@ final class MediaDownload {
                 feedMediaAt = System.currentTimeMillis();
                 injecting = true;
                 try {
-                    XposedBridge.invokeOriginalMethod(addItem, null, new Object[]{
-                            null, download, param.args[2], L.t(LABEL), list, false});
+                    Object[] own = param.args.clone();
+                    own[0] = null;
+                    own[1] = download;
+                    own[listAt - 1] = L.t(LABEL);
+                    own[listAt + 1] = false;
+                    XposedBridge.invokeOriginalMethod(addItem, null, own);
                 } catch (Throwable t) {
                     ModuleEntry.Log.e("download: could not add menu item", t);
                 } finally {
@@ -321,11 +327,11 @@ final class MediaDownload {
      */
     private static void installFeedSheet(ClassLoader loader) {
         try {
-            Class<?> button = XposedHelpers.findClass("X.0CP6", loader);
+            Class<?> button = XposedHelpers.findClass(V.c("X.0CP6"), loader);
             final Constructor<?> newButton = button.getDeclaredConstructor(
                     Context.class, View.OnClickListener.class, String.class);
-            Class<?> sheet = XposedHelpers.findClass("X.0Xvq", loader);
-            Method setItems = sheet.getDeclaredMethod("A02", List.class);
+            Class<?> sheet = XposedHelpers.findClass(V.c("X.0Xvq"), loader);
+            Method setItems = sheet.getDeclaredMethod(V.m("X.0Xvq", "A02"), List.class);
             XposedBridge.hookMethod(setItems, new XC_MethodHook() {
                 @Override
                 @SuppressWarnings("unchecked")
@@ -484,8 +490,8 @@ final class MediaDownload {
 
     private static void installReelsSheet(ClassLoader loader) {
         try {
-            Class<?> builder = XposedHelpers.findClass("X.0efU", loader);
-            final Constructor<?> newButton = XposedHelpers.findClass("X.0CP6", loader)
+            Class<?> builder = XposedHelpers.findClass(V.c("X.0efU"), loader);
+            final Constructor<?> newButton = XposedHelpers.findClass(V.c("X.0CP6"), loader)
                     .getDeclaredConstructor(Context.class, View.OnClickListener.class, String.class);
             final Field rows = fieldOfType(builder, java.util.LinkedList.class.getName());
             XposedBridge.hookAllConstructors(builder, new XC_MethodHook() {
@@ -539,9 +545,9 @@ final class MediaDownload {
     /** Номер слайда карусели в рилсах: X.055f.A0x (Integer) среди аргументов; иначе -1. */
     private static int reelsIndex(Object[] args) {
         for (Object a : args) {
-            if (a != null && "X.055f".equals(a.getClass().getName())) {
+            if (a != null && V.c("X.055f").equals(a.getClass().getName())) {
                 try {
-                    Object v = XposedHelpers.getObjectField(a, "A0x");
+                    Object v = XposedHelpers.getObjectField(a, V.f("X.055f", "A0x"));
                     return v instanceof Integer ? (Integer) v : -1;
                 } catch (Throwable t) {
                     return -1;
@@ -645,8 +651,8 @@ final class MediaDownload {
      * Подпись поста (caption) -- модель комментария X.0AJg (XDTCommentDict), текст --
      * её геттер Dom() (D7I()/DjY() -- это id). Сам Media отдаёт её геттером без параметров. Имена зашиты под 453.
      */
-    static final String CAPTION_CLASS = "X.0AJg";
-    static final String CAPTION_TEXT = "Dom";
+    static final String CAPTION_CLASS = V.c("X.0AJg");
+    static final String CAPTION_TEXT = V.m("X.0AJg", "Dom");
 
     static String captionText(Object media) {
         if (media == null) {

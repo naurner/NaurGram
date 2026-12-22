@@ -47,6 +47,19 @@ final class Tweaks {
 
     private static boolean installNoAutoplay(ClassLoader loader) {
         try {
+            if (V.is460()) {
+                // Настройки «не запускать видео» в 460 больше нет, зато все проверки
+                // сходятся в VideoAutoplayChecker: X.00YU.A01() -- «автозапуск разрешён?».
+                XposedHelpers.findAndHookMethod("X.00YU", loader, "A01", new XC_MethodHook() {
+                    @Override
+                    protected void beforeHookedMethod(MethodHookParam param) {
+                        if (ModSettings.on(ModSettings.NO_AUTOPLAY)) {
+                            param.setResult(false);
+                        }
+                    }
+                });
+                return true;
+            }
             Class<?> session = XposedHelpers.findClass("com.instagram.common.session.UserSession", loader);
             XposedHelpers.findAndHookMethod(XposedHelpers.findClass(AUTOPLAY_SETTING, loader), "A00", session,
                     new XC_MethodHook() {

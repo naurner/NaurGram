@@ -47,12 +47,12 @@ Please respect other people. Do not save or share someone's private photos and m
 
 | | |
 |---|---|
-| Instagram | **453.0.0.55.79** only |
+| Instagram | **460.0.0.45.74** or **453.0.0.55.79** |
 | Android | 9+ (tested on 12 and 16) |
 | Framework | LSPatch, no root needed |
 | Module UI language | English, Russian |
 
-Some hooks find their targets at runtime with [DexKit](https://github.com/LuckyPray/DexKit), others use obfuscated class names from version 453. On other versions, expect some features to be off or broken.
+Some hooks find their targets at runtime with [DexKit](https://github.com/LuckyPray/DexKit), others use obfuscated class names listed per version in [`V.java`](app/src/main/java/ru/lexa/igmod/V.java). On other versions, expect some features to be off or broken.
 
 ## Build
 
@@ -71,7 +71,7 @@ You build one `naurgram.apks` file from your own copy of Instagram, then install
 **On a computer**
 
 1. Download `naurgram-module-*.apk` and `make-apks.py` from [Releases](https://github.com/naurner/NaurGram/releases/latest).
-2. Get Instagram **453.0.0.55.79** as `.apks`, `.xapk` or `.apkm`, matching your phone's CPU (usually arm64-v8a).
+2. Get Instagram **460.0.0.45.74** (or 453.0.0.55.79) as `.apks`, `.xapk` or `.apkm`, matching your phone's CPU (usually arm64-v8a).
 3. Download the command-line `.jar` from [LSPatch](https://github.com/JingMatrix/LSPatch/releases). You also need Python 3.8+ and Java 21+.
 4. Put everything in one folder and run, with your own file names:
 
@@ -97,7 +97,7 @@ Pull requests are welcome. Good places to start:
 
 - improve the English texts or add another language in [`L.java`](app/src/main/java/ru/lexa/igmod/L.java)
 - replace hard-coded `X.…` class names with DexKit lookups
-- port hooks to newer Instagram versions
+- port hooks to newer Instagram versions: add a name table to [`V.java`](app/src/main/java/ru/lexa/igmod/V.java)
 
 Do not attach Instagram APKs or decompiled Instagram code to issues or pull requests.
 
@@ -116,9 +116,9 @@ Do not attach Instagram APKs or decompiled Instagram code to issues or pull requ
 
 Naurgram: Xposed-модуль для Instagram. Незаметный просмотр сторис, директ без «Просмотрено» и «печатает…», скачивание, быстрая отправка, скрытые чаты, чёрная тема и другое. Интерфейс на русском и английском.
 
-- Работает с версией Instagram **453.0.0.55.79**, рут не нужен.
+- Работает с версиями Instagram **460.0.0.45.74** и **453.0.0.55.79**, рут не нужен.
 - Настройки: удерживайте кнопку **≡** в своём профиле.
 - Готового Instagram здесь нет: файл `naurgram.apks` вы собираете сами из своей копии.
-- Установка: скачайте модуль и `make-apks.py` из [Releases](https://github.com/naurner/NaurGram/releases/latest), Instagram 453 (`.apks`, `.xapk` или `.apkm`) и `.jar` от [LSPatch](https://github.com/JingMatrix/LSPatch/releases). Запустите `python make-apks.py instagram.apks naurgram-module.apk lspatch.jar`, удалите обычный Instagram и установите `naurgram.apks` через [SAI](https://github.com/Aefyr/SAI).
+- Установка: скачайте модуль и `make-apks.py` из [Releases](https://github.com/naurner/NaurGram/releases/latest), Instagram 460 или 453 (`.apks`, `.xapk` или `.apkm`) и `.jar` от [LSPatch](https://github.com/JingMatrix/LSPatch/releases). Запустите `python make-apks.py instagram.apks naurgram-module.apk lspatch.jar`, удалите обычный Instagram и установите `naurgram.apks` через [SAI](https://github.com/Aefyr/SAI).
 - Моды нарушают правила Instagram, **аккаунт могут ограничить или заблокировать**. Используйте запасной.
 - Не сохраняйте и не распространяйте чужие личные фото и переписку без согласия.

@@ -65,7 +65,7 @@ final class ReelsHold {
         boolean ok = true;
         try {
             // Пока GestureActionHandler разбирает зажатие -- «меню по зажатию выключено».
-            XposedBridge.hookAllMethods(XposedHelpers.findClass("X.03EV", loader), "A02",
+            XposedBridge.hookAllMethods(XposedHelpers.findClass(V.c("X.03EV"), loader), V.m("X.03EV", "A02"),
                     new XC_MethodHook() {
                         @Override
                         protected void beforeHookedMethod(MethodHookParam param) {
@@ -84,7 +84,7 @@ final class ReelsHold {
                             inLongPress.remove();
                         }
                     });
-            XposedBridge.hookAllMethods(XposedHelpers.findClass("X.04AJ", loader), "A0B",
+            XposedBridge.hookAllMethods(XposedHelpers.findClass(V.c("X.04AJ"), loader), V.m("X.04AJ", "A0B"),
                     new XC_MethodHook() {
                         @Override
                         protected void beforeHookedMethod(MethodHookParam param) {
@@ -98,14 +98,14 @@ final class ReelsHold {
             ok = false;
         }
         try {
-            Class<?> player = XposedHelpers.findClass("X.0SWX", loader);
+            Class<?> player = XposedHelpers.findClass(V.c("X.0SWX"), loader);
             XposedBridge.hookAllConstructors(player, new XC_MethodHook() {
                 @Override
                 protected void afterHookedMethod(MethodHookParam param) {
                     players.put(param.thisObject, 1f);
                 }
             });
-            XposedBridge.hookAllMethods(player, "HME", new XC_MethodHook() {
+            XposedBridge.hookAllMethods(player, V.m("X.0SWX", "HME"), new XC_MethodHook() {
                 @Override
                 protected void beforeHookedMethod(MethodHookParam param) {
                     if (!settingSpeed && param.args.length == 1 && param.args[0] instanceof Float) {
@@ -129,7 +129,7 @@ final class ReelsHold {
             ok = false;
         }
         try {
-            XposedBridge.hookAllMethods(XposedHelpers.findClass("X.04MW", loader), "AWH",
+            XposedBridge.hookAllMethods(XposedHelpers.findClass(V.c("X.04MW"), loader), V.m("X.04MW", "AWH"),
                     new XC_MethodHook() {
                         @Override
                         protected void afterHookedMethod(MethodHookParam param) {
@@ -158,7 +158,7 @@ final class ReelsHold {
         synchronized (players) {
             for (Object p : players.keySet()) {
                 try {
-                    if (p != null && XposedHelpers.callMethod(p, "BwH") == media) {
+                    if (p != null && XposedHelpers.getObjectField(p, V.f("X.0SWX", "A03")) == media) {
                         found = p;
                         break;
                     }
@@ -204,7 +204,7 @@ final class ReelsHold {
     private static boolean setSpeed(Object player, float speed) {
         settingSpeed = true;
         try {
-            XposedHelpers.callMethod(player, "HME", speed);
+            XposedHelpers.callMethod(player, V.m("X.0SWX", "HME"), speed);
             return true;
         } catch (Throwable t) {
             ModuleEntry.Log.e("reels-hold: speed failed", t);
@@ -258,7 +258,7 @@ final class ReelsHold {
         // Даём листу «⋯» закрыться, потом открываем меню воспроизведения.
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             try {
-                XposedHelpers.callMethod(h, "Hap");
+                XposedHelpers.callMethod(h, V.m("X.04MW", "Hap"));
             } catch (Throwable t) {
                 ModuleEntry.Log.e("reels-hold: Hap failed", t);
             }

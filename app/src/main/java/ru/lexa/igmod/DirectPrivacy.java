@@ -56,13 +56,13 @@ final class DirectPrivacy {
 
     static boolean installViewOnce(ClassLoader loader) {
         try {
-            Class<?> queue = de.robv.android.xposed.XposedHelpers.findClass("X.04wv", loader);
-            Class<?> mutation = de.robv.android.xposed.XposedHelpers.findClass("X.0B1C", loader);
+            Class<?> queue = de.robv.android.xposed.XposedHelpers.findClass(V.c("X.04wv"), loader);
+            Class<?> mutation = de.robv.android.xposed.XposedHelpers.findClass(V.c("X.0B1C"), loader);
             final Method type = mutation.getMethod("A04");
             int hooked = 0;
             for (Method m : queue.getDeclaredMethods()) {
                 Class<?>[] p = m.getParameterTypes();
-                if (!m.getName().equals("A0F") || p.length == 0 || p[0] != mutation
+                if (!m.getName().equals(V.m("X.04wv", "A0F")) || p.length == 0 || p[0] != mutation
                         || m.getReturnType() != boolean.class) {
                     continue;
                 }

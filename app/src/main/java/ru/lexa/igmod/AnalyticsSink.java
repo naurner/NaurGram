@@ -48,7 +48,7 @@ final class AnalyticsSink {
         final Object cb = param.args[2];
         final Object handle;
         try {
-            handle = XposedHelpers.newInstance(XposedHelpers.findClass("X.09lZ", loader), req, 0);
+            handle = XposedHelpers.newInstance(XposedHelpers.findClass(V.c("X.09lZ"), loader), req, 0);
         } catch (Throwable t) {
             broken = true;
             ModuleEntry.Log.e("analytics: no fake handle", t);
@@ -62,11 +62,13 @@ final class AnalyticsSink {
     private static void deliver(ClassLoader loader, Object req, Object cb) {
         try {
             List<Object> headers = new ArrayList<>();
-            Class<?> header = XposedHelpers.findClass("X.03aF", loader);
+            Class<?> header = XposedHelpers.findClass(V.c("X.03aF"), loader);
             headers.add(XposedHelpers.newInstance(header, "Content-Type", "application/json"));
             headers.add(XposedHelpers.newInstance(header, "Content-Length", String.valueOf(BODY.length)));
-            Object response = XposedHelpers.newInstance(XposedHelpers.findClass("X.00GK", loader),
-                    "OK", headers, 200, 0);
+            Class<?> type = XposedHelpers.findClass(V.c("X.00GK"), loader);
+            Object response = V.is460()
+                    ? XposedHelpers.newInstance(type, "OK", 200, 0, headers)
+                    : XposedHelpers.newInstance(type, "OK", headers, 200, 0);
             XposedHelpers.callMethod(cb, "A02", req);
             XposedHelpers.callMethod(cb, "A00", response, req);
             XposedHelpers.callMethod(cb, "A09", req, ByteBuffer.wrap(BODY));

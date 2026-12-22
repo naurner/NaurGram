@@ -22,7 +22,8 @@ final class PushFix {
 
     static boolean install(ClassLoader loader) {
         try {
-            XposedHelpers.findAndHookMethod("X.05xZ", loader, "A0P", Context.class, new XC_MethodHook() {
+            // В 460 проверки имени пакета в регистраторе уже нет.
+            if (!V.is460()) XposedHelpers.findAndHookMethod("X.05xZ", loader, "A0P", Context.class, new XC_MethodHook() {
                 @Override
                 protected void afterHookedMethod(MethodHookParam param) {
                     Object c = param.args[0];
@@ -46,7 +47,7 @@ final class PushFix {
                     }
                 }
             };
-            Class<?> host = XposedHelpers.findClass("X.07Pz", loader);
+            Class<?> host = XposedHelpers.findClass(V.c("X.07Pz"), loader);
             XposedBridge.hookAllMethods(host, "A00", ownHost);
             XposedBridge.hookAllMethods(host, "A01", ownHost);
             return true;
