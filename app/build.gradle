@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ru.lexa.igmod'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'ru.lexa.igmod'
+        minSdk 28
+        targetSdk 36
+        versionCode 1
+        versionName '0.1'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        // Исходники в UTF-8; без этого javac берёт кодировку из локали Windows.
+        encoding = 'UTF-8'
+    }
+
+    // DexKit ships a native library. LSPatch's VectorModuleClassLoader loads it
+    // straight from the module APK and only accepts STORED (uncompressed) zip
+    // entries (entry.getMethod() == 0). Legacy packaging (true) compresses
+    // jniLibs, so it MUST stay false here. Uncompressed libs also need 4K/16K
+    // alignment, which AGP + zipalign -p provide.
+    packaging {
+        jniLibs {
+            useLegacyPackaging false
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'de.robv.android.xposed:api:82'
+    implementation 'org.luckypray:dexkit:2.3.0'
+}
