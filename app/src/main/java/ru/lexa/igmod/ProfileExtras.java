@@ -97,13 +97,13 @@ final class ProfileExtras {
                     if (urls != null) {
                         items.add(0, newItem.newInstance(null, icon("instagram_download_pano_outline_24"),
                                 listener(loader, listener, () -> MediaDownload.download(urls, null)),
-                                null, "Скачать", null, false, false, true, false, false, false));
+                                null, L.t("Скачать"), null, false, false, true, false, false, false));
                     }
                     final String text = menuComment.get();
                     if (text != null && !text.isEmpty()) {
                         items.add(0, newItem.newInstance(null, icon("instagram_copy_pano_outline_24"),
                                 listener(loader, listener, () -> MediaDownload.copy(text)),
-                                null, "Копировать", null, false, false, true, false, false, false));
+                                null, L.t("Копировать"), null, false, false, true, false, false, false));
                     }
                 }
             });
@@ -485,7 +485,7 @@ final class ProfileExtras {
                 & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
         TextView label = new TextView(ctx);
         label.setTag(LABEL_TAG);
-        label.setText("Подписан(-а) на вас");
+        label.setText(L.t("Подписан(-а) на вас"));
         label.setTextSize(12);
         label.setTextColor(dark ? 0xFFE0E0E0 : 0xFF262626);
         int h = (int) (8 * dp);

@@ -294,11 +294,11 @@ final class ModSettings {
         hlp.bottomMargin = px(d, 14);
         root.addView(handle, hlp);
 
-        TextView title = text(ctx, "Настройки мода", primary, 20);
+        TextView title = text(ctx, L.t("Настройки мода"), primary, 20);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setGravity(Gravity.CENTER_HORIZONTAL);
         root.addView(title);
-        TextView sub = text(ctx, "Изменения действуют сразу", secondary, 13);
+        TextView sub = text(ctx, L.t("Изменения действуют сразу"), secondary, 13);
         sub.setGravity(Gravity.CENTER_HORIZONTAL);
         sub.setPadding(0, px(d, 2), 0, px(d, 4));
         root.addView(sub);
@@ -312,7 +312,7 @@ final class ModSettings {
             llp.topMargin = px(d, 10);
             list.addView(line, llp);
 
-            TextView header = text(ctx, SECTION_TITLES[si], secondary, 14);
+            TextView header = text(ctx, L.t(SECTION_TITLES[si]), secondary, 14);
             header.setTypeface(Typeface.DEFAULT_BOLD);
             header.setPadding(px(d, 20), px(d, 14), px(d, 20), px(d, 4));
             list.addView(header);
@@ -364,8 +364,8 @@ final class ModSettings {
 
         LinearLayout texts = new LinearLayout(ctx);
         texts.setOrientation(LinearLayout.VERTICAL);
-        texts.addView(text(ctx, row.title, primary, 16));
-        TextView s = text(ctx, row.subtitle, secondary, 13);
+        texts.addView(text(ctx, L.t(row.title), primary, 16));
+        TextView s = text(ctx, L.t(row.subtitle), secondary, 13);
         s.setPadding(0, px(d, 2), 0, 0);
         texts.addView(s);
         line.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
@@ -393,8 +393,8 @@ final class ModSettings {
             return line;
         }
         if (row.key.equals(USAGE_STATS)) {
-            s.setText("Сегодня -- " + Usage.human(Usage.today(ctx)));
-            line.setOnClickListener(v -> Ui.message(ctx, "Время в приложении", Usage.week(ctx)));
+            s.setText(L.t("Сегодня -- ") + Usage.human(Usage.today(ctx)));
+            line.setOnClickListener(v -> Ui.message(ctx, L.t("Время в приложении"), Usage.week(ctx)));
             return line;
         }
 
@@ -436,7 +436,7 @@ final class ModSettings {
         list.setOrientation(LinearLayout.VERTICAL);
         list.setPadding(px(d, 20), px(d, 8), px(d, 20), px(d, 8));
         if (items.isEmpty()) {
-            list.addView(text(ctx, "Пока пусто. Сюда попадут сообщения, которые собеседники удалят.",
+            list.addView(text(ctx, L.t("Пока пусто. Сюда попадут сообщения, которые собеседники удалят."),
                     secondary, 15));
         }
         for (org.json.JSONObject o : items) {
@@ -448,11 +448,11 @@ final class ModSettings {
             body.setTextIsSelectable(true);
             list.addView(body);
         }
-        Ui.Sheet sh = new Ui.Sheet(ctx).title("Удалённые сообщения",
-                items.isEmpty() ? null : items.size() + " шт. -- то, что отозвали собеседники");
+        Ui.Sheet sh = new Ui.Sheet(ctx).title(L.t("Удалённые сообщения"),
+                items.isEmpty() ? null : items.size() + L.t(" шт. -- то, что отозвали собеседники"));
         sh.view(list);
         if (!items.isEmpty()) {
-            sh.item("instagram_delete_pano_outline_24", "Очистить журнал", null, true,
+            sh.item("instagram_delete_pano_outline_24", L.t("Очистить журнал"), null, true,
                     () -> DeletedMessages.clear(ctx));
         }
         sh.show();

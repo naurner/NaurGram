@@ -169,13 +169,13 @@ final class NickCopy {
         final String link = "https://www.instagram.com/" + nick + "/";
         shownAt = android.os.SystemClock.uptimeMillis();
         new Ui.Sheet(ctx).title("@" + nick, null)
-                .item("instagram_copy_pano_outline_24", "Скопировать ник", () -> copy(ctx, nick))
-                .item("instagram_link_pano_outline_24", "Скопировать ссылку на профиль", link, false,
+                .item("instagram_copy_pano_outline_24", L.t("Скопировать ник"), () -> copy(ctx, nick))
+                .item("instagram_link_pano_outline_24", L.t("Скопировать ссылку на профиль"), link, false,
                         () -> copy(ctx, link))
-                .item("instagram_share_android_pano_outline_24", "Поделиться ссылкой", () -> {
+                .item("instagram_share_android_pano_outline_24", L.t("Поделиться ссылкой"), () -> {
                     Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain")
                             .putExtra(Intent.EXTRA_TEXT, link);
-                    ctx.startActivity(Intent.createChooser(i, "Поделиться профилем"));
+                    ctx.startActivity(Intent.createChooser(i, L.t("Поделиться профилем")));
                 })
                 .show();
         return true;
@@ -184,7 +184,7 @@ final class NickCopy {
     private static void copy(Context ctx, String text) {
         ((ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE))
                 .setPrimaryClip(ClipData.newPlainText("instagram", text));
-        Toast.makeText(ctx, "Скопировано: " + text, Toast.LENGTH_SHORT).show();
+        Toast.makeText(ctx, L.t("Скопировано: ") + text, Toast.LENGTH_SHORT).show();
     }
 
     /** Ник из надписи: первое слово, если оно похоже на ник Instagram. */

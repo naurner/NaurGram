@@ -268,7 +268,7 @@ final class MediaDownload {
                 injecting = true;
                 try {
                     XposedBridge.invokeOriginalMethod(addItem, null, new Object[]{
-                            null, download, param.args[2], LABEL, list, false});
+                            null, download, param.args[2], L.t(LABEL), list, false});
                 } catch (Throwable t) {
                     ModuleEntry.Log.e("download: could not add menu item", t);
                 } finally {
@@ -677,7 +677,7 @@ final class MediaDownload {
                 ? menuItems(media, current) : new ArrayList<>();
         final String text = ModSettings.on(ModSettings.COPY_TEXT) ? captionText(media) : null;
         if (text != null) {
-            out.add(new Item("Копировать текст", () -> copy(text), "instagram_copy_pano_outline_24"));
+            out.add(new Item(L.t("Копировать текст"), () -> copy(text), "instagram_copy_pano_outline_24"));
         }
         return out;
     }
@@ -688,7 +688,7 @@ final class MediaDownload {
                 android.content.ClipboardManager cm = (android.content.ClipboardManager)
                         appContext().getSystemService(Context.CLIPBOARD_SERVICE);
                 cm.setPrimaryClip(android.content.ClipData.newPlainText("Instagram", text));
-                Toast.makeText(appContext(), "Текст скопирован", Toast.LENGTH_SHORT).show();
+                Toast.makeText(appContext(), L.t("Текст скопирован"), Toast.LENGTH_SHORT).show();
             } catch (Throwable t) {
                 ModuleEntry.Log.e("copy failed", t);
             }
@@ -716,22 +716,22 @@ final class MediaDownload {
         }
         final List<MediaUrls.Url> all = urls;
         if (all.size() <= 1) {
-            out.add(new Item(LABEL, () -> download(all, null)));
+            out.add(new Item(L.t(LABEL), () -> download(all, null)));
             return out;
         }
         if (current >= 0 && current < all.size()) {
             final int n = current;
-            String kind = all.get(n).video ? "видео" : "фото";
-            out.add(new Item(LABEL + " это " + kind + " (" + (n + 1) + " из " + all.size() + ")",
+            String kind = all.get(n).video ? L.t("видео") : L.t("фото");
+            out.add(new Item(L.t(LABEL) + L.t(" это ") + kind + " (" + (n + 1) + L.t(" из ") + all.size() + ")",
                     () -> download(all, n)));
-            out.add(new Item(LABEL + " все (" + all.size() + ")", () -> download(all, null)));
+            out.add(new Item(L.t(LABEL) + L.t(" все (") + all.size() + ")", () -> download(all, null)));
             return out;
         }
-        out.add(new Item(LABEL + " все (" + all.size() + ")", () -> download(all, null)));
+        out.add(new Item(L.t(LABEL) + L.t(" все (") + all.size() + ")", () -> download(all, null)));
         for (int i = 0; i < all.size(); i++) {
             final int n = i;
-            String kind = all.get(i).video ? "видео" : "фото";
-            out.add(new Item(LABEL + " " + (i + 1) + "-е " + kind, () -> download(all, n)));
+            String kind = all.get(i).video ? L.t("видео") : L.t("фото");
+            out.add(new Item(L.ru() ? LABEL + " " + (i + 1) + "-е " + kind : L.t(LABEL) + " " + kind + " " + (i + 1), () -> download(all, n)));
         }
         return out;
     }
@@ -748,7 +748,7 @@ final class MediaDownload {
             try {
                 if (urls.isEmpty()) {
                     ModuleEntry.Log.e("download: no URLs", null);
-                    toast("Не нашёл ссылку на файл");
+                    toast(L.t("Не нашёл ссылку на файл"));
                     return;
                 }
                 Context ctx = appContext();
@@ -762,9 +762,9 @@ final class MediaDownload {
                     MediaUrls.Url u = urls.get(i);
                     String base = "ig_" + stamp + (urls.size() > 1 ? "_" + (i + 1) : "");
                     if (u.manifest != null) {
-                        toast("Скачиваю видео…");
+                        toast(L.t("Скачиваю видео…"));
                         DashDownloader.save(ctx, u.manifest, base);
-                        toast("Видео сохранено");
+                        toast(L.t("Видео сохранено"));
                         continue;
                     }
                     String name = base + extension(u.url);
@@ -780,11 +780,11 @@ final class MediaDownload {
                             + " -> " + dir + "/Instagram/" + name + " " + shorten(u.url));
                 }
                 if (count > 0) {
-                    toast(count == 1 ? "Скачиваю…" : "Скачиваю " + count + " файл(ов)…");
+                    toast(count == 1 ? L.t("Скачиваю…") : L.t("Скачиваю ") + count + L.t(" файл(ов)…"));
                 }
             } catch (Throwable t) {
                 ModuleEntry.Log.e("download failed", t);
-                toast("Ошибка скачивания: " + t.getClass().getSimpleName());
+                toast(L.t("Ошибка скачивания: ") + t.getClass().getSimpleName());
             }
         }, "igmod-download").start();
     }

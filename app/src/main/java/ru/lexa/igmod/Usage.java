@@ -87,15 +87,15 @@ final class Usage {
         for (int i = 0; i < 7; i++) {
             long s = i == 0 ? today(ctx) : prefs(ctx).getLong(key(c.getTime()), 0);
             total += s;
-            sb.append(i == 0 ? "Сегодня" : day.format(c.getTime())).append(" — ").append(human(s)).append('\n');
+            sb.append(i == 0 ? L.t("Сегодня") : day.format(c.getTime())).append(" — ").append(human(s)).append('\n');
             c.add(Calendar.DAY_OF_MONTH, -1);
         }
-        sb.append("\nВ среднем за день — ").append(human(total / 7));
+        sb.append(L.t("\nВ среднем за день — ")).append(human(total / 7));
         return sb.toString();
     }
 
     static String human(long seconds) {
         long m = seconds / 60;
-        return m >= 60 ? (m / 60) + " ч " + (m % 60) + " мин" : m + " мин";
+        return m >= 60 ? (m / 60) + L.t(" ч ") + (m % 60) + L.t(" мин") : m + L.t(" мин");
     }
 }

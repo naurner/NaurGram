@@ -329,7 +329,7 @@ final class Ui {
         t.setTextIsSelectable(true);
         s.view(t);
         final Dialog[] d = new Dialog[1];
-        s.button("Понятно", () -> d[0].dismiss());
+        s.button(L.t("Понятно"), () -> d[0].dismiss());
         d[0] = s.show();
     }
 
@@ -358,7 +358,7 @@ final class Ui {
         wrap.addView(in, new LinearLayout.LayoutParams(-1, -2));
         s.view(wrap);
         final Dialog[] d = new Dialog[1];
-        s.button("Готово", () -> {
+        s.button(L.t("Готово"), () -> {
             d[0].dismiss();
             then.done(in.getText().toString());
         });

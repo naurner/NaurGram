@@ -209,18 +209,19 @@ final class Storage {
 
     static String human(long bytes) {
         if (bytes < (1 << 20)) {
-            return Math.max(0, bytes >> 10) + " КБ";
+            return Math.max(0, bytes >> 10) + L.t(" КБ");
         }
         if (bytes < (1L << 30)) {
-            return (bytes >> 20) + " МБ";
+            return (bytes >> 20) + L.t(" МБ");
         }
-        return String.format(Locale.US, "%.1f ГБ", bytes / (double) (1L << 30)).replace('.', ',');
+        String gb = String.format(Locale.US, "%.1f", bytes / (double) (1L << 30));
+        return (L.ru() ? gb.replace('.', ',') : gb) + L.t(" ГБ");
     }
 
     // ---------- пункт «Память» в настройках ----------
 
     static String summary(Context ctx) {
-        return "Naurgram занимает " + human(size(dataDir(ctx)));
+        return L.t("Naurgram занимает ") + human(size(dataDir(ctx)));
     }
 
     static void show(final Context ctx) {
@@ -230,19 +231,19 @@ final class Storage {
         final long analytics = size(new File(data, "app_analytics"));
         final long cache = size(new File(data, "cache")) - size(new File(data, "cache/lspatch"));
         StringBuilder sb = new StringBuilder();
-        sb.append("Всего: ").append(human(total)).append('\n');
-        sb.append("Старые копии настроек Instagram: ").append(human(configs)).append('\n');
-        sb.append("Очередь аналитики: ").append(human(analytics)).append('\n');
-        sb.append("Кеш (картинки, видео): ").append(human(cache));
-        Ui.Sheet sh = new Ui.Sheet(ctx).title("Память", "Что занимает место");
+        sb.append(L.t("Всего: ")).append(human(total)).append('\n');
+        sb.append(L.t("Старые копии настроек Instagram: ")).append(human(configs)).append('\n');
+        sb.append(L.t("Очередь аналитики: ")).append(human(analytics)).append('\n');
+        sb.append(L.t("Кеш (картинки, видео): ")).append(human(cache));
+        Ui.Sheet sh = new Ui.Sheet(ctx).title(L.t("Память"), L.t("Что занимает место"));
         sh.view(Ui.text(ctx, sb, Ui.primary(ctx), 15, false));
-        sh.item("instagram_delete_pano_outline_24", "Удалить старые копии настроек",
-                "Сейчас, без перезапуска", false, () -> {
+        sh.item("instagram_delete_pano_outline_24", L.t("Удалить старые копии настроек"),
+                L.t("Сейчас, без перезапуска"), false, () -> {
                     long f = cleanMobileConfig(data);
-                    Ui.message(ctx, "Память", "Освобождено " + human(f));
+                    Ui.message(ctx, L.t("Память"), L.t("Освобождено ") + human(f));
                 });
-        sh.item("instagram_refresh_pano_outline_24", "Очистить всё и перезапустить",
-                "Ещё аналитика и кеш -- освободится ~" + human(configs + analytics + cache), true, () -> {
+        sh.item("instagram_refresh_pano_outline_24", L.t("Очистить всё и перезапустить"),
+                L.t("Ещё аналитика и кеш -- освободится ~") + human(configs + analytics + cache), true, () -> {
                     cleanMobileConfig(data);
                     prefs(ctx).edit().putBoolean(PURGE_NEXT, true).commit();
                     restart(ctx);

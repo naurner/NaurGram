@@ -402,7 +402,7 @@ final class QuickShare {
                     + " cached=" + (Avatars.cached(o.optString("id") + "#v") != null));
         }
         if (top.isEmpty()) {
-            Toast.makeText(a, "Откройте «Поделиться» один раз -- здесь появятся частые контакты",
+            Toast.makeText(a, L.t("Откройте «Поделиться» один раз -- здесь появятся частые контакты"),
                     Toast.LENGTH_LONG).show();
             return true;
         }
@@ -424,7 +424,7 @@ final class QuickShare {
         float y = loc[1] + button.getHeight() / 2f;
         List<JSONObject> items = new ArrayList<>(top);
         try {
-            items.add(new JSONObject().put("id", ShareFan.PINS_ID).put("name", "Закрепить контакты"));
+            items.add(new JSONObject().put("id", ShareFan.PINS_ID).put("name", L.t("Закрепить контакты")));
         } catch (Throwable ignored) {
         }
         fan = ShareFan.show(a, items, x, y, o -> {
@@ -434,7 +434,7 @@ final class QuickShare {
             }
             Object target = restore(o.optString("blob"));
             if (target == null) {
-                Toast.makeText(a, "Не получилось, отправьте через «Поделиться»", Toast.LENGTH_SHORT).show();
+                Toast.makeText(a, L.t("Не получилось, отправьте через «Поделиться»"), Toast.LENGTH_SHORT).show();
                 return;
             }
             // Окно «Поделиться» откроется, отправит и закроется невидимо (Stealth).
@@ -845,20 +845,20 @@ final class QuickShare {
         final boolean pinned = c.optBoolean("pinned");
         Ui.Sheet s = new Ui.Sheet(a).person(id, c.optString("pic"), name, sub);
         if (pinned) {
-            s.item("instagram_unpin_pano_outline_24", "Открепить", "Вернётся на своё место", false, () -> {
+            s.item("instagram_unpin_pano_outline_24", L.t("Открепить"), L.t("Вернётся на своё место"), false, () -> {
                 setPinned(id, false);
                 refill();
-                Stealth.pill(a, "Откреплено", id, c.optString("pic"));
+                Stealth.pill(a, L.t("Откреплено"), id, c.optString("pic"));
             });
         } else {
-            s.item("instagram_pin_pano_outline_24", "Закрепить наверху",
-                    "Первым здесь и в веере по удержанию самолётика", false, () -> {
+            s.item("instagram_pin_pano_outline_24", L.t("Закрепить наверху"),
+                    L.t("Первым здесь и в веере по удержанию самолётика"), false, () -> {
                         setPinned(id, true);
                         refill();
-                        Stealth.pill(a, "Закреплено", id, c.optString("pic"));
+                        Stealth.pill(a, L.t("Закреплено"), id, c.optString("pic"));
                     });
         }
-        s.item("instagram_pin_pano_filled_24", "Все закреплённые", null, false, () -> choosePins(a));
+        s.item("instagram_pin_pano_filled_24", L.t("Все закреплённые"), null, false, () -> choosePins(a));
         s.show();
     }
 
@@ -870,12 +870,12 @@ final class QuickShare {
             all.subList(60, all.size()).clear();
         }
         if (all.isEmpty()) {
-            Ui.message(ctx, "Закреплённые контакты",
-                    "Пока никого нет. Откройте «Поделиться» -- контакты оттуда появятся здесь.");
+            Ui.message(ctx, L.t("Закреплённые контакты"),
+                    L.t("Пока никого нет. Откройте «Поделиться» -- контакты оттуда появятся здесь."));
             return;
         }
-        Ui.Sheet s = new Ui.Sheet(ctx).title("Закреплённые контакты",
-                "Первые в «Поделиться» и в веере. В «Поделиться» можно просто удержать контакт.");
+        Ui.Sheet s = new Ui.Sheet(ctx).title(L.t("Закреплённые контакты"),
+                L.t("Первые в «Поделиться» и в веере. В «Поделиться» можно просто удержать контакт."));
         for (final JSONObject c : all) {
             s.view(pinRow(ctx, c));
         }
@@ -934,12 +934,12 @@ final class QuickShare {
             ModuleEntry.Log.i("quickshare: sent");
             if (act instanceof Activity) {
                 ((Activity) act).onBackPressed(); // закрыть окно «Поделиться»
-                Stealth.end((Activity) act, "Отправлено · " + pendingName, pendingId, pendingPic);
+                Stealth.end((Activity) act, L.t("Отправлено · ") + pendingName, pendingId, pendingPic);
             }
         } catch (Throwable t) {
             ModuleEntry.Log.e("quickshare: send failed", t);
             if (act instanceof Activity) {
-                Stealth.end((Activity) act, "Не отправилось", null, null);
+                Stealth.end((Activity) act, L.t("Не отправилось"), null, null);
             }
         }
     }
@@ -1051,7 +1051,7 @@ final class QuickShare {
                 return null;
             }
             String out = names.get(0) + (names.size() > 1 ? ", " + names.get(1) : "");
-            return names.size() > 2 ? out + " и ещё " + (names.size() - 2) : out;
+            return names.size() > 2 ? out + L.t(" и ещё ") + (names.size() - 2) : out;
         } catch (Throwable t) {
             return null;
         }

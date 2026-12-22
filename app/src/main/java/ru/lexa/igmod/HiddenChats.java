@@ -336,15 +336,15 @@ final class HiddenChats {
         final boolean hidden = isHidden(id);
         Ui.Sheet s = new Ui.Sheet(a).title(title, null);
         if (hidden) {
-            s.item("instagram_eye_pano_outline_24", "Вернуть чат в директ", () -> setHidden(a, id, title, false));
+            s.item("instagram_eye_pano_outline_24", L.t("Вернуть чат в директ"), () -> setHidden(a, id, title, false));
         } else {
-            s.item("instagram_eye_off_pano_outline_24", "Скрыть чат", "Пропадёт из директа, открыть -- по PIN",
+            s.item("instagram_eye_off_pano_outline_24", L.t("Скрыть чат"), L.t("Пропадёт из директа, открыть -- по PIN"),
                     false, () -> withPin(a, true, () -> {
                         setHidden(a, id, title, true);
                         a.onBackPressed();
                     }));
         }
-        s.item("instagram_download_pano_outline_24", "Экспорт переписки", "Текстовый файл в «Загрузки»", false,
+        s.item("instagram_download_pano_outline_24", L.t("Экспорт переписки"), L.t("Текстовый файл в «Загрузки»"), false,
                 () -> export(a, key, title));
         s.show();
         return true;
@@ -403,8 +403,8 @@ final class HiddenChats {
             ModuleEntry.Log.e("hidden: save failed", t);
         }
         refreshInbox();
-        Toast.makeText(ctx, hide ? "Чат скрыт. Найти его: настройки мода → «Скрытые чаты»"
-                : "Чат снова в директе", Toast.LENGTH_LONG).show();
+        Toast.makeText(ctx, hide ? L.t("Чат скрыт. Найти его: настройки мода → «Скрытые чаты»")
+                : L.t("Чат снова в директе"), Toast.LENGTH_LONG).show();
     }
 
     private static String hash(String pin) {
@@ -426,12 +426,12 @@ final class HiddenChats {
         if (saved == null && !allowCreate) {
             return;
         }
-        Ui.pin(ctx, saved == null ? "Придумайте PIN" : "Введите PIN",
-                saved == null ? "4–8 цифр. Нужен, чтобы открыть скрытые чаты" : "Для скрытых чатов",
+        Ui.pin(ctx, saved == null ? L.t("Придумайте PIN") : L.t("Введите PIN"),
+                saved == null ? L.t("4–8 цифр. Нужен, чтобы открыть скрытые чаты") : L.t("Для скрытых чатов"),
                 pin -> {
                     if (saved == null) {
                         if (pin.length() < 4 || pin.length() > 8) {
-                            Toast.makeText(ctx, "Нужно от 4 до 8 цифр", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(ctx, L.t("Нужно от 4 до 8 цифр"), Toast.LENGTH_SHORT).show();
                             return;
                         }
                         prefs().edit().putString("pin", hash(pin)).apply();
@@ -439,7 +439,7 @@ final class HiddenChats {
                     } else if (saved.equals(hash(pin))) {
                         then.run();
                     } else {
-                        Toast.makeText(ctx, "Неверный PIN", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(ctx, L.t("Неверный PIN"), Toast.LENGTH_SHORT).show();
                     }
                 });
     }
@@ -447,8 +447,8 @@ final class HiddenChats {
     /** Список скрытых чатов из настроек мода (после PIN). */
     static void showHidden(final Context ctx) {
         if (prefs().getString("pin", null) == null) {
-            Ui.message(ctx, "Скрытые чаты",
-                    "Пока нет. Откройте чат, удерживайте имя собеседника вверху и выберите «Скрыть чат».");
+            Ui.message(ctx, L.t("Скрытые чаты"),
+                    L.t("Пока нет. Откройте чат, удерживайте имя собеседника вверху и выберите «Скрыть чат»."));
             return;
         }
         withPin(ctx, false, () -> {
@@ -459,15 +459,15 @@ final class HiddenChats {
                 names[i] = chats.get(ids.get(i));
             }
             if (names.length == 0) {
-                Ui.message(ctx, "Скрытые чаты", "Пусто");
+                Ui.message(ctx, L.t("Скрытые чаты"), L.t("Пусто"));
                 return;
             }
-            Ui.Sheet b = new Ui.Sheet(ctx).title("Скрытые чаты", names.length + " шт.");
+            Ui.Sheet b = new Ui.Sheet(ctx).title(L.t("Скрытые чаты"), names.length + L.t(" шт."));
             for (int i = 0; i < names.length; i++) {
                 final int k = i;
                 b.item("instagram_lock_pano_outline_24", names[i], () -> new Ui.Sheet(ctx).title(names[k], null)
-                        .item("instagram_app_messenger_outline_24", "Открыть чат", () -> open(ctx, ids.get(k)))
-                        .item("instagram_eye_pano_outline_24", "Вернуть в директ",
+                        .item("instagram_app_messenger_outline_24", L.t("Открыть чат"), () -> open(ctx, ids.get(k)))
+                        .item("instagram_eye_pano_outline_24", L.t("Вернуть в директ"),
                                 () -> setHidden(ctx, ids.get(k), names[k], false))
                         .show());
             }
@@ -481,7 +481,7 @@ final class HiddenChats {
                     .setPackage(ctx.getPackageName());
             ctx.startActivity(i);
         } catch (Throwable t) {
-            Toast.makeText(ctx, "Не получилось открыть чат", Toast.LENGTH_SHORT).show();
+            Toast.makeText(ctx, L.t("Не получилось открыть чат"), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -491,7 +491,7 @@ final class HiddenChats {
         try {
             Object store = DeletedMessages.store;
             if (store == null || DeletedMessages.entryLookup == null) {
-                Toast.makeText(ctx, "Директ ещё не загрузился", Toast.LENGTH_SHORT).show();
+                Toast.makeText(ctx, L.t("Директ ещё не загрузился"), Toast.LENGTH_SHORT).show();
                 return;
             }
             Object entry = DeletedMessages.entryLookup.invoke(store, key);
@@ -518,17 +518,17 @@ final class HiddenChats {
                         Object[] body = new Object[3];
                         DeletedMessages.findBody(m, 0, Collections.newSetFromMap(new IdentityHashMap<>()), body);
                         boolean mine = me != null && (Boolean) DeletedMessages.isSender.invoke(m, me);
-                        String text = body[2] != null ? (String) body[2] : "[фото, видео или вложение]";
+                        String text = body[2] != null ? (String) body[2] : L.t("[фото, видео или вложение]");
                         long k = t * 1000 + lines.size();
-                        lines.put(k, (t > 0 ? f.format(new Date(t)) : "?") + "  " + (mine ? "Я" : title) + ": " + text);
+                        lines.put(k, (t > 0 ? f.format(new Date(t)) : "?") + "  " + (mine ? L.t("Я") : title) + ": " + text);
                     }
                 }
             }
             if (lines.isEmpty()) {
-                Toast.makeText(ctx, "Нет загруженных сообщений", Toast.LENGTH_SHORT).show();
+                Toast.makeText(ctx, L.t("Нет загруженных сообщений"), Toast.LENGTH_SHORT).show();
                 return;
             }
-            StringBuilder sb = new StringBuilder("Переписка с " + title + "\n\n");
+            StringBuilder sb = new StringBuilder(L.t("Переписка с ") + title + "\n\n");
             for (String l : lines.values()) {
                 sb.append(l).append('\n');
             }
@@ -541,12 +541,12 @@ final class HiddenChats {
             try (OutputStream out = ctx.getContentResolver().openOutputStream(uri)) {
                 out.write(sb.toString().getBytes(StandardCharsets.UTF_8));
             }
-            Toast.makeText(ctx, "Сохранено в «Загрузки»: " + name + " (" + lines.size() + " сообщ.)",
+            Toast.makeText(ctx, L.t("Сохранено в «Загрузки»: ") + name + " (" + lines.size() + L.t(" сообщ.)"),
                     Toast.LENGTH_LONG).show();
             ModuleEntry.Log.i("hidden: exported " + lines.size() + " messages");
         } catch (Throwable t) {
             ModuleEntry.Log.e("hidden: export failed", t);
-            Toast.makeText(ctx, "Не получилось сохранить", Toast.LENGTH_SHORT).show();
+            Toast.makeText(ctx, L.t("Не получилось сохранить"), Toast.LENGTH_SHORT).show();
         }
     }
 

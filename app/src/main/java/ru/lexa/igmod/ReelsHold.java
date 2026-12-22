@@ -246,7 +246,7 @@ final class ReelsHold {
         if (!ModSettings.on(ModSettings.REELS_HOLD)) {
             return null;
         }
-        return new MediaDownload.Item(LABEL, ReelsHold::openMenu, "instagram_play_pano_prism_outline_24");
+        return new MediaDownload.Item(L.t(LABEL), ReelsHold::openMenu, "instagram_play_pano_prism_outline_24");
     }
 
     private static void openMenu() {

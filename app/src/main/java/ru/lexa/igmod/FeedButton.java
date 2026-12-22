@@ -94,7 +94,7 @@ final class FeedButton {
         try {
             final ImageView btn = new ImageView(save.getContext());
             btn.setTag(TAG);
-            btn.setContentDescription("Скачать");
+            btn.setContentDescription(L.t("Скачать"));
             btn.setImageDrawable(new ArrowIcon(save.getContext()));
             btn.setScaleType(ImageView.ScaleType.CENTER);
             btn.setOnClickListener(v -> onClick(save, btn));

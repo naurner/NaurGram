@@ -132,13 +132,13 @@ final class AvatarViewer {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         final TextView status = new TextView(ctx);
-        status.setText("Загрузка…");
+        status.setText(L.t("Загрузка…"));
         status.setTextColor(Color.LTGRAY);
         root.addView(status, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
 
         TextView save = new TextView(ctx);
-        save.setText("Скачать");
+        save.setText(L.t("Скачать"));
         save.setTextColor(Color.WHITE);
         save.setTextSize(17);
         int pad = Math.round(16 * ctx.getResources().getDisplayMetrics().density);
@@ -174,7 +174,7 @@ final class AvatarViewer {
                     image.setImageBitmap(result);
                     status.setVisibility(View.GONE);
                 } else {
-                    status.setText("Не удалось загрузить");
+                    status.setText(L.t("Не удалось загрузить"));
                 }
             });
         }, "igmod-avatar").start();

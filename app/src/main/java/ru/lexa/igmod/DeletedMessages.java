@@ -192,7 +192,7 @@ final class DeletedMessages {
             JSONObject o = new JSONObject();
             o.put("time", System.currentTimeMillis() / 1000);
             o.put("from", sender);
-            o.put("text", text != null ? text : "[фото, видео или вложение]");
+            o.put("text", text != null ? text : L.t("[фото, видео или вложение]"));
             Context app = (Context) XposedHelpers.callStaticMethod(
                     XposedHelpers.findClass("android.app.ActivityThread", null), "currentApplication");
             try (FileOutputStream out = new FileOutputStream(new File(app.getFilesDir(), LOG_FILE), true)) {

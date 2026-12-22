@@ -56,12 +56,12 @@ final class PushHealth {
 
     static String summary(Context ctx) {
         if (!notificationsAllowed(ctx)) {
-            return "Уведомления запрещены в системе";
+            return L.t("Уведомления запрещены в системе");
         }
         if (!fbnsAlive(ctx)) {
-            return "Служба уведомлений не запущена";
+            return L.t("Служба уведомлений не запущена");
         }
-        return batteryFree(ctx) ? "Работают" : "Работают, но система может усыпить";
+        return batteryFree(ctx) ? L.t("Работают") : L.t("Работают, но система может усыпить");
     }
 
     /** Через минуту после запуска -- в журнал, жива ли служба (для разбора по логам). */
@@ -73,16 +73,16 @@ final class PushHealth {
 
     static void show(final Context ctx) {
         StringBuilder sb = new StringBuilder();
-        sb.append(notificationsAllowed(ctx) ? "✓ Уведомления разрешены\n" : "✗ Уведомления запрещены\n");
-        sb.append(fbnsAlive(ctx) ? "✓ Служба уведомлений запущена\n" : "✗ Служба уведомлений не запущена\n");
-        sb.append(batteryFree(ctx) ? "✓ Без ограничений батареи\n" : "✗ Система может усыплять Naurgram\n");
-        sb.append("\nНа Xiaomi включите «Автозапуск» и в «Контроле активности» -- «Нет ограничений».");
-        Ui.Sheet sh = new Ui.Sheet(ctx).title("Уведомления в фоне", summary(ctx));
+        sb.append(notificationsAllowed(ctx) ? L.t("✓ Уведомления разрешены\n") : L.t("✗ Уведомления запрещены\n"));
+        sb.append(fbnsAlive(ctx) ? L.t("✓ Служба уведомлений запущена\n") : L.t("✗ Служба уведомлений не запущена\n"));
+        sb.append(batteryFree(ctx) ? L.t("✓ Без ограничений батареи\n") : L.t("✗ Система может усыплять Naurgram\n"));
+        sb.append(L.t("\nНа Xiaomi включите «Автозапуск» и в «Контроле активности» -- «Нет ограничений»."));
+        Ui.Sheet sh = new Ui.Sheet(ctx).title(L.t("Уведомления в фоне"), summary(ctx));
         sh.view(Ui.text(ctx, sb, Ui.primary(ctx), 15, false));
-        sh.item("instagram_lightning_pano_outline_24", "Автозапуск (Xiaomi)", null, false, () -> open(ctx,
+        sh.item("instagram_lightning_pano_outline_24", L.t("Автозапуск (Xiaomi)"), null, false, () -> open(ctx,
                 new Intent().setComponent(new ComponentName("com.miui.securitycenter",
                         "com.miui.permcenter.autostart.AutoStartManagementActivity"))));
-        sh.item("instagram_settings_pano_outline_24", "Батарея и разрешения", null, false, () -> open(ctx,
+        sh.item("instagram_settings_pano_outline_24", L.t("Батарея и разрешения"), null, false, () -> open(ctx,
                 new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                         Uri.parse("package:" + ctx.getPackageName()))));
         sh.show();

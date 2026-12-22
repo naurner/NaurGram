@@ -80,7 +80,7 @@ final class Ads {
                             param.setResult(null);
                             for (Object a : param.args) {
                                 if (a instanceof Activity) {
-                                    Toast.makeText((Activity) a, "Чтобы перейти в WhatsApp, нажмите на кнопку",
+                                    Toast.makeText((Activity) a, L.t("Чтобы перейти в WhatsApp, нажмите на кнопку"),
                                             Toast.LENGTH_SHORT).show();
                                     break;
                                 }

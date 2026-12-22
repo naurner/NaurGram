@@ -123,7 +123,7 @@ final class Branding {
             nameWidth = (int) Math.ceil(paint.measureText(NAME));
             gap = Math.round(8 * density);
             // Место под самое длинное время, чтобы надпись не прыгала.
-            width = nameWidth + gap + (int) Math.ceil(small.measureText("23 ч 59 мин"));
+            width = nameWidth + gap + (int) Math.ceil(small.measureText(L.t("23 ч 59 мин")));
             height = (int) Math.ceil(fm.descent - fm.ascent);
             baseline = -fm.ascent;
         }

@@ -128,7 +128,7 @@ final class ViewOnceSaver {
                                 "drawable", Branding.ORIGINAL);
                         // LongPressActionData(span, style, action, a2, a3, icon, icon2, label, s1, s2, s3)
                         list.add(Math.min(1, list.size()), newItem.newInstance(null, style, none, null, null,
-                                icon != 0 ? Integer.valueOf(icon) : null, null, MENU_LABEL, null, null, null));
+                                icon != 0 ? Integer.valueOf(icon) : null, null, L.t(MENU_LABEL), null, null, null));
                         return;
                     }
                 }
@@ -415,7 +415,7 @@ final class ViewOnceSaver {
         bg.setShape(GradientDrawable.OVAL);
         bg.setColor(0x66000000);
         b.setBackground(bg);
-        b.setContentDescription("Скачать");
+        b.setContentDescription(L.t("Скачать"));
         int size = (int) (44 * dp);
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(size, size, Gravity.TOP | Gravity.END);
         lp.topMargin = (int) (110 * dp);

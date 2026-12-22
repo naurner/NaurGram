@@ -161,8 +161,17 @@ final class ExactTime {
 
     private static final String[] MONTHS = {"января", "февраля", "марта", "апреля", "мая", "июня", "июля",
             "августа", "сентября", "октября", "ноября", "декабря"};
+    private static final String[] MONTHS_EN = {"January", "February", "March", "April", "May", "June", "July",
+            "August", "September", "October", "November", "December"};
+    /** «22 октября», «22 October» или «October 22». */
     private static final java.util.regex.Pattern DATE = java.util.regex.Pattern.compile(
-            "(\\d{1,2}) (января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)( \\d{4})?");
+            "\\b(\\d{1,2}) (" + String.join("|", MONTHS) + "|" + String.join("|", MONTHS_EN) + ")"
+                    + "|\\b(" + String.join("|", MONTHS_EN) + ") (\\d{1,2})\\b");
+
+    private static int month(String name) {
+        int i = java.util.Arrays.asList(MONTHS).indexOf(name);
+        return i >= 0 ? i : java.util.Arrays.asList(MONTHS_EN).indexOf(name);
+    }
 
     /** Старые посты подписаны датой («22 октября») -- показываем её с годом и временем. */
     private static boolean onDateTap(TextView v, MotionEvent e, String text) {
@@ -176,8 +185,9 @@ final class ExactTime {
                 return false;
             }
         }
-        int day = Integer.parseInt(m.group(1));
-        int month = java.util.Arrays.asList(MONTHS).indexOf(m.group(2));
+        boolean monthFirst = m.group(3) != null;
+        int day = Integer.parseInt(m.group(monthFirst ? 4 : 1));
+        int month = month(m.group(monthFirst ? 3 : 2));
         for (Object root : FeedButton.roots(v)) {
             Object media = MediaUrls.findNearest(root, MediaUrls::isMedia, 6);
             if (media == null) {
