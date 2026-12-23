@@ -37,7 +37,8 @@ Most features have a switch: long-press the **≡** button on your own profile.
 - Stories do not advance on their own, feed videos do not autoplay
 - Copy captions, comments, bios and usernames
 - Exact timestamps, "follows you" label, chat export to a text file
-- True black AMOLED theme
+- Themes: Naurgram violet, true black AMOLED or the original colors
+- 8 app icons of our own: Naurgram, Retro, Night, Neon, Sunset, Gold, Light, Pixel
 - Optional: hide feed ads
 - Storage cleanup, time spent in the app
 
@@ -117,7 +118,7 @@ Do not attach Instagram APKs or decompiled Instagram code to issues or pull requ
 
 ## По-русски
 
-Naurgram: Xposed-модуль для Instagram. Незаметный просмотр сторис, директ без «Просмотрено» и «печатает…», скачивание, быстрая отправка, скрытые чаты, чёрная тема и другое. Интерфейс на русском и английском.
+Naurgram: Xposed-модуль для Instagram. Незаметный просмотр сторис, директ без «Просмотрено» и «печатает…», скачивание, быстрая отправка, скрытые чаты, фиолетовая и чёрная темы, 8 своих иконок и другое. Интерфейс на русском и английском.
 
 - Работает с версиями Instagram **460.0.0.45.74** и **453.0.0.55.79**, рут не нужен.
 - Настройки: удерживайте кнопку **≡** в своём профиле.

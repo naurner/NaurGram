@@ -41,6 +41,7 @@ final class ModSettings {
     private ModSettings() {
     }
 
+    static final String FILE = "igmod_settings";
     static final String GHOST_STORY = "ghost_story";
     static final String DOWNLOAD = "download";
     static final String DOWNLOAD_BUTTON = "download_button";
@@ -76,6 +77,9 @@ final class ModSettings {
     private static final String SHARE_PINS = "action:pins";
     private static final String STORAGE = "action:storage";
     private static final String PUSH = "action:push";
+    private static final String THEME = "action:theme";
+    private static final String ICON = "action:icon";
+    private static final String THEME_KEY = "theme";
 
     /** Выключены, пока их не включат: меняют поведение самого Instagram. */
     private static final java.util.Set<String> OFF_BY_DEFAULT =
@@ -96,8 +100,12 @@ final class ModSettings {
         }
     }
 
-    private static final String[] SECTION_TITLES = {"Приватность", "Скачивание и просмотр", "Реклама", "Публикация", "Для опытных"};
+    private static final String[] SECTION_TITLES = {"Оформление", "Приватность", "Скачивание и просмотр", "Реклама", "Публикация", "Для опытных"};
     private static final Row[][] SECTIONS = {
+            {
+                    new Row(THEME, "instagram_moon_pano_outline_24", "Тема", ""),
+                    new Row(ICON, "instagram_app_instagram_pano_outline_24", "Иконка приложения", ""),
+            },
             {
                     new Row(GHOST_STORY, "instagram_story_off_pano_outline_24",
                             "Незаметный просмотр сторис", "Автор не увидит вас среди зрителей"),
@@ -149,8 +157,6 @@ final class ModSettings {
                             "Без запроса геолокации", "Не показывать «Настройка на новом устройстве»"),
                     new Row(NICK_COPY, "instagram_link_pano_outline_24",
                             "Ник и ссылка на профиль", "Удерживайте ник -- скопировать или поделиться"),
-                    new Row(AMOLED, "instagram_moon_pano_outline_24",
-                            "Чёрная тема AMOLED", "Чисто чёрный фон в тёмной теме. Перезапуск"),
                     new Row(USAGE_HEADER, "instagram_timer_pano_outline_24",
                             "Время рядом с Naurgram", "Сколько вы в приложении сегодня -- над лентой"),
                     new Row(USAGE_STATS, "instagram_clock_dotted_pano_outline_24",
@@ -190,7 +196,7 @@ final class ModSettings {
             if (app == null) {
                 return null;
             }
-            prefs = app.getSharedPreferences("igmod_settings", Context.MODE_PRIVATE);
+            prefs = app.getSharedPreferences(FILE, Context.MODE_PRIVATE);
         }
         return prefs;
     }
@@ -201,7 +207,7 @@ final class ModSettings {
      */
     static void init(Context ctx) {
         if (prefs == null && ctx != null) {
-            prefs = ctx.getSharedPreferences("igmod_settings", Context.MODE_PRIVATE);
+            prefs = ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE);
         }
     }
 
@@ -214,6 +220,38 @@ final class ModSettings {
         } catch (Throwable t) {
             return true;
         }
+    }
+
+    /** Выбранная тема; null, пока настройки недоступны. До 0.4 был переключатель AMOLED. */
+    static String theme() {
+        try {
+            SharedPreferences p = prefs();
+            return p == null ? null
+                    : p.getString(THEME_KEY, p.getBoolean(AMOLED, true) ? Theme.AMOLED : Theme.INSTAGRAM);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private static String themeName(String theme) {
+        return L.t(Theme.NAURGRAM.equals(theme) ? "Фиолетовая Naurgram"
+                : Theme.AMOLED.equals(theme) ? "Чёрная AMOLED" : "Как в Instagram");
+    }
+
+    private static void chooseTheme(Context ctx, TextView subtitle) {
+        Ui.Sheet sh = new Ui.Sheet(ctx).title(L.t("Тема"), L.t("Включится после перезапуска приложения"));
+        String now = theme();
+        for (String t : new String[]{Theme.INSTAGRAM, Theme.AMOLED, Theme.NAURGRAM}) {
+            sh.item(t.equals(now) ? "instagram_check_pano_outline_24" : null, themeName(t), () -> {
+                SharedPreferences p = prefs();
+                if (p == null || t.equals(theme())) {
+                    return;
+                }
+                p.edit().putString(THEME_KEY, t).apply();
+                subtitle.setText(themeName(t) + L.t(". Нужен перезапуск"));
+            });
+        }
+        sh.show();
     }
 
     static boolean install() {
@@ -317,6 +355,9 @@ final class ModSettings {
             header.setPadding(px(d, 20), px(d, 14), px(d, 20), px(d, 4));
             list.addView(header);
             for (Row row : SECTIONS[si]) {
+                if (row.key.equals(ICON) && !Icons.available(ctx)) {
+                    continue;
+                }
                 list.addView(rowView(ctx, row, p, d, primary, secondary));
             }
         }
@@ -372,6 +413,16 @@ final class ModSettings {
 
         if (row.key.equals(DELETED_LOG)) {
             line.setOnClickListener(v -> showDeleted(ctx, primary, secondary));
+            return line;
+        }
+        if (row.key.equals(THEME)) {
+            s.setText(themeName(theme()));
+            line.setOnClickListener(v -> chooseTheme(ctx, s));
+            return line;
+        }
+        if (row.key.equals(ICON)) {
+            s.setText(Icons.currentName(ctx));
+            line.setOnClickListener(v -> Icons.choose(ctx, () -> s.setText(Icons.currentName(ctx))));
             return line;
         }
         if (row.key.equals(HIDDEN_LIST)) {

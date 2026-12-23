@@ -14,6 +14,8 @@ android {
         versionName '0.4.0'
     }
 
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('icon-assets')
+
     buildTypes {
         release {
             minifyEnabled false
@@ -37,6 +39,59 @@ android {
             useLegacyPackaging false
         }
     }
+}
+
+// ../icons becomes a split APK with launcher icons, shipped inside the module as an
+// asset. Package id 0x80 keeps its resources apart from Instagram's (0x7f).
+def iconSplit = tasks.register('iconSplit') {
+    def src = rootProject.file('icons')
+    def out = layout.buildDirectory.file('icon-assets/icons.apk')
+    def tmp = layout.buildDirectory.dir('icon-split')
+    inputs.dir(src)
+    outputs.file(out)
+    doLast {
+        def exe = org.gradle.internal.os.OperatingSystem.current().windows ? '.exe' : ''
+        def tools = new File(android.sdkDirectory, "build-tools/${android.buildToolsVersion}")
+        def dir = tmp.get().asFile
+        dir.mkdirs()
+        def run = { Object... cmd ->
+            def p = new ProcessBuilder(cmd.collect { it.toString() }).redirectErrorStream(true).start()
+            def log = p.inputStream.text
+            if (p.waitFor() != 0) throw new GradleException("${cmd[0]} failed: $log")
+        }
+        run("$tools/aapt2$exe", 'compile', '--dir', "$src/res", '-o', "$dir/res.zip")
+        run("$tools/aapt2$exe", 'link', '-o', "$dir/linked.apk", '--manifest', "$src/AndroidManifest.xml",
+                '-I', "${android.sdkDirectory}/platforms/${android.compileSdkVersion}/android.jar",
+                '--package-id', '0x80', '--min-sdk-version', '28', '--no-version-vectors', "$dir/res.zip")
+        // Uncompressed, so the version code can be patched in place (IconSplit.java, make-apks.py).
+        def stored = new File(dir, 'stored.apk')
+        new java.util.zip.ZipFile(new File(dir, 'linked.apk')).withCloseable { zip ->
+            new java.util.zip.ZipOutputStream(stored.newOutputStream()).withCloseable { z ->
+                zip.entries().each { e ->
+                    def bytes = zip.getInputStream(e).bytes
+                    def n = new java.util.zip.ZipEntry(e.name)
+                    n.method = java.util.zip.ZipEntry.STORED
+                    n.size = bytes.length
+                    n.crc = e.crc
+                    n.timeLocal = java.time.LocalDateTime.of(1980, 1, 1, 0, 0)
+                    z.putNextEntry(n)
+                    z.write(bytes)
+                }
+            }
+        }
+        def aligned = new File(dir, 'aligned.apk')
+        run("$tools/zipalign$exe", '-f', '4', stored, aligned)
+        // LSPatch signs it again, but refuses input that has no signature at all.
+        def key = android.signingConfigs.debug
+        run("${System.getProperty('java.home')}/bin/java$exe", '-jar', "$tools/lib/apksigner.jar", 'sign',
+                '--ks', key.storeFile, '--ks-pass', "pass:$key.storePassword", '--ks-key-alias', key.keyAlias,
+                '--key-pass', "pass:$key.keyPassword", '--v1-signing-enabled', 'false', '--v3-signing-enabled', 'false',
+                '--v4-signing-enabled', 'false', '--out', out.get().asFile, aligned)
+    }
+}
+iconSplit.configure { dependsOn 'validateSigningDebug' }
+tasks.configureEach {
+    if (name ==~ /(merge|generate|lint).*(Assets|Model|Analyze).*/) dependsOn iconSplit
 }
 
 dependencies {

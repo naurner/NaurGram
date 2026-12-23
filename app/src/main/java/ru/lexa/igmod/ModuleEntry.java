@@ -64,7 +64,9 @@ public class ModuleEntry implements IXposedHookLoadPackage, IXposedHookZygoteIni
         // Надпись Naurgram и, в копии, имена провайдеров -- до старта приложения:
         // провайдеры запрашиваются уже из Application.onCreate.
         Log.i("feature branding: " + (Branding.install(lpparam.packageName) ? "ON" : "FAILED"));
-        Log.i("feature amoled: " + (Amoled.install() ? "ON" : "FAILED"));
+        Log.i("feature theme: " + (Theme.install(lpparam.appInfo.dataDir) ? "ON" : "FAILED"));
+
+        Log.i("feature icons: " + (Icons.install() ? "ON" : "FAILED"));
 
         // Application.attach gives us a Context, and more importantly the real
         // source APK path that DexKit needs to open.

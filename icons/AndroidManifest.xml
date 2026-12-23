@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    A split APK with Naurgram's own launcher icons. It is installed next to
+    Instagram's files, so nothing inside Instagram is replaced. The mod turns
+    one of these aliases on instead of Instagram's launcher entry.
+    versionCode must equal Instagram's: the installer and make-apks.py put the
+    real number in place of the 1312904530 marker.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.instagram.android"
+    split="naurgram"
+    android:versionCode="1312904530">
+
+    <application android:hasCode="false">
+
+        <activity-alias
+            android:name="ru.lexa.naurgram.icon.naurgram"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/naurgram"
+            android:label="Naurgram"
+            android:targetActivity="com.instagram.mainactivity.InstagramMainActivity">
+            <!-- Without this Instagram enables every disabled component on start. -->
+            <meta-data android:name="default-state" android:value="false" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="instagram" />
+                <data android:host="mainfeed" />
+                <data android:host="story-camera" />
+                <data android:host="reels-camera" />
+                <data android:host="peoplefeed" />
+                <data android:host="friending_center" />
+                <data android:host="share_profile" />
+                <data android:host="school_spp_clubs" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="ru.lexa.naurgram.icon.night"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/night"
+            android:label="Naurgram"
+            android:targetActivity="com.instagram.mainactivity.InstagramMainActivity">
+            <!-- Without this Instagram enables every disabled component on start. -->
+            <meta-data android:name="default-state" android:value="false" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="instagram" />
+                <data android:host="mainfeed" />
+                <data android:host="story-camera" />
+                <data android:host="reels-camera" />
+                <data android:host="peoplefeed" />
+                <data android:host="friending_center" />
+                <data android:host="share_profile" />
+                <data android:host="school_spp_clubs" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="ru.lexa.naurgram.icon.retro"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/retro"
+            android:label="Naurgram"
+            android:targetActivity="com.instagram.mainactivity.InstagramMainActivity">
+            <!-- Without this Instagram enables every disabled component on start. -->
+            <meta-data android:name="default-state" android:value="false" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="instagram" />
+                <data android:host="mainfeed" />
+                <data android:host="story-camera" />
+                <data android:host="reels-camera" />
+                <data android:host="peoplefeed" />
+                <data android:host="friending_center" />
+                <data android:host="share_profile" />
+                <data android:host="school_spp_clubs" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="ru.lexa.naurgram.icon.neon"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/neon"
+            android:label="Naurgram"
+            android:targetActivity="com.instagram.mainactivity.InstagramMainActivity">
+            <!-- Without this Instagram enables every disabled component on start. -->
+            <meta-data android:name="default-state" android:value="false" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="instagram" />
+                <data android:host="mainfeed" />
+                <data android:host="story-camera" />
+                <data android:host="reels-camera" />
+                <data android:host="peoplefeed" />
+                <data android:host="friending_center" />
+                <data android:host="share_profile" />
+                <data android:host="school_spp_clubs" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="ru.lexa.naurgram.icon.sunset"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/sunset"
+            android:label="Naurgram"
+            android:targetActivity="com.instagram.mainactivity.InstagramMainActivity">
+            <!-- Without this Instagram enables every disabled component on start. -->
+            <meta-data android:name="default-state" android:value="false" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="instagram" />
+                <data android:host="mainfeed" />
+                <data android:host="story-camera" />
+                <data android:host="reels-camera" />
+                <data android:host="peoplefeed" />
+                <data android:host="friending_center" />
+                <data android:host="share_profile" />
+                <data android:host="school_spp_clubs" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="ru.lexa.naurgram.icon.gold"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/gold"
+            android:label="Naurgram"
+            android:targetActivity="com.instagram.mainactivity.InstagramMainActivity">
+            <!-- Without this Instagram enables every disabled component on start. -->
+            <meta-data android:name="default-state" android:value="false" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="instagram" />
+                <data android:host="mainfeed" />
+                <data android:host="story-camera" />
+                <data android:host="reels-camera" />
+                <data android:host="peoplefeed" />
+                <data android:host="friending_center" />
+                <data android:host="share_profile" />
+                <data android:host="school_spp_clubs" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="ru.lexa.naurgram.icon.light"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/light"
+            android:label="Naurgram"
+            android:targetActivity="com.instagram.mainactivity.InstagramMainActivity">
+            <!-- Without this Instagram enables every disabled component on start. -->
+            <meta-data android:name="default-state" android:value="false" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="instagram" />
+                <data android:host="mainfeed" />
+                <data android:host="story-camera" />
+                <data android:host="reels-camera" />
+                <data android:host="peoplefeed" />
+                <data android:host="friending_center" />
+                <data android:host="share_profile" />
+                <data android:host="school_spp_clubs" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="ru.lexa.naurgram.icon.pixel"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/pixel"
+            android:label="Naurgram"
+            android:targetActivity="com.instagram.mainactivity.InstagramMainActivity">
+            <!-- Without this Instagram enables every disabled component on start. -->
+            <meta-data android:name="default-state" android:value="false" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="instagram" />
+                <data android:host="mainfeed" />
+                <data android:host="story-camera" />
+                <data android:host="reels-camera" />
+                <data android:host="peoplefeed" />
+                <data android:host="friending_center" />
+                <data android:host="share_profile" />
+                <data android:host="school_spp_clubs" />
+            </intent-filter>
+        </activity-alias>
+
+    </application>
+
+</manifest>

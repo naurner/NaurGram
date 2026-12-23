@@ -105,7 +105,9 @@ final class Job {
                 List<File> apks = picked != null ? fromFile(picked)
                         : installed.kind == Instagram.Kind.NAURGRAM ? fromNaurgram(installed.apks)
                         : fromInstalled(installed.apks);
-                runPatcher(apks);
+                List<File> all = new ArrayList<>(apks);
+                all.add(iconSplit(apks.get(0)));
+                runPatcher(all);
             } finally {
                 delete(input);
                 delete(work);
@@ -178,6 +180,8 @@ final class Job {
         List<File> out = new ArrayList<>();
         long total = size(apks), done = 0;
         for (File apk : apks) {
+            // Our own icons are added again from this app.
+            if (apk.getName().equals(IconSplit.FILE)) continue;
             try (ZipFile z = new ZipFile(apk)) {
                 ZipEntry e = z.getEntry(Instagram.ORIGIN);
                 if (e == null) throw new IOException("No original inside " + apk.getName());
@@ -294,6 +298,17 @@ final class Job {
     }
 
     // ---- patching and installing
+
+    private File iconSplit(File base) throws IOException {
+        PackageInfo info = c.getPackageManager().getPackageArchiveInfo(base.getPath(), 0);
+        if (info == null) throw new IOException("Cannot read " + base.getName());
+        input.mkdirs();
+        File out = new File(input, IconSplit.FILE);
+        try (InputStream module = c.getAssets().open(Instagram.MODULE)) {
+            IconSplit.write(module, info.versionCode, out);
+        }
+        return out;
+    }
 
     private void runPatcher(List<File> apks) throws Exception {
         progress(Step.PATCH, -1);
