@@ -9,6 +9,7 @@
     <string name="s_foreign">The installed Instagram is already modified by something else. Download the original %s, then choose the file here.</string>
     <string name="s_uninstall">Naurgram is ready. Now remove the regular Instagram, because it is being replaced. Unsent drafts will be lost, your account stays.</string>
     <string name="s_install">Naurgram is ready. Confirm the installation.</string>
+    <string name="s_allow">Naurgram is ready. Android needs your permission to install it: tap the button, turn on “Allow from this source” and come back here. You can turn it off again afterwards.</string>
     <string name="s_update">Naurgram is installed. An update to %s is available. You will stay logged in.</string>
     <string name="s_done">Naurgram %s is installed. Log in, open your profile and hold the ≡ button to see the settings. Turn off auto-update for Instagram in Google Play.</string>
     <string name="s_cpu">This phone is not supported: a 64-bit ARM processor is needed.</string>
@@ -24,6 +25,7 @@
 
     <string name="b_install">Install Naurgram</string>
     <string name="b_uninstall">Remove regular Instagram</string>
+    <string name="b_allow">Open the setting</string>
     <string name="b_confirm">Install</string>
     <string name="b_update">Update</string>
     <string name="b_open">Open Naurgram</string>

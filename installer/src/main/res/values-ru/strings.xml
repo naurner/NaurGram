@@ -9,6 +9,7 @@
     <string name="s_foreign">Установленный Instagram уже изменён чем-то другим. Скачайте оригинальный %s и выберите файл здесь.</string>
     <string name="s_uninstall">Naurgram готов. Теперь удалите обычный Instagram: Naurgram встанет на его место. Неотправленные черновики пропадут, аккаунт останется.</string>
     <string name="s_install">Naurgram готов. Подтвердите установку.</string>
+    <string name="s_allow">Naurgram готов. Чтобы его поставить, Android нужно ваше разрешение: нажмите кнопку, включите «Разрешить установку из этого источника» и вернитесь сюда. Потом разрешение можно выключить.</string>
     <string name="s_update">Naurgram установлен. Есть обновление до %s. Входить заново не придётся.</string>
     <string name="s_done">Naurgram %s установлен. Войдите в аккаунт, откройте профиль и удерживайте кнопку ≡, чтобы увидеть настройки. В Google Play отключите автообновление Instagram.</string>
     <string name="s_cpu">Этот телефон не подходит: нужен 64-битный процессор ARM.</string>
@@ -24,6 +25,7 @@
 
     <string name="b_install">Установить Naurgram</string>
     <string name="b_uninstall">Удалить обычный Instagram</string>
+    <string name="b_allow">Открыть настройку</string>
     <string name="b_confirm">Установить</string>
     <string name="b_update">Обновить</string>
     <string name="b_open">Открыть Naurgram</string>

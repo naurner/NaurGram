@@ -12,6 +12,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.DocumentsContract;
+import android.provider.Settings;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup.LayoutParams;
@@ -123,15 +124,20 @@ public class MainActivity extends Activity implements Job.Listener {
             status.setText(R.string.s_cpu);
         } else if (job.isReady(copy)) {
             boolean remove = target.kind == Instagram.Kind.ORIGINAL || target.kind == Instagram.Kind.FOREIGN;
-            if (!remove && installNext && job.error == null) {
+            // Android's own dialog about this is easy to dismiss, and it does not report that back.
+            boolean allowed = getPackageManager().canRequestPackageInstalls();
+            if (!remove && allowed && installNext && job.error == null) {
                 installNext = false;
                 job.install(copy);
                 return;
             }
-            status.setText(!remove ? R.string.s_install : copy ? R.string.s_uninstall_copy : R.string.s_uninstall);
+            if (remove) status.setText(copy ? R.string.s_uninstall_copy : R.string.s_uninstall);
+            else status.setText(allowed ? R.string.s_install : R.string.s_allow);
             if (remove) {
                 button(main, getString(copy ? R.string.b_uninstall_copy : R.string.b_uninstall),
                         () -> uninstall(target.packageName));
+            } else if (!allowed) {
+                button(main, getString(R.string.b_allow), this::allowInstalls);
             } else {
                 button(main, getString(R.string.b_confirm), () -> job.install(copy));
             }
@@ -207,6 +213,19 @@ public class MainActivity extends Activity implements Job.Listener {
         job.error = null;
         startActivityForResult(new Intent(Intent.ACTION_DELETE,
                 Uri.fromParts("package", packageName, null)), UNINSTALL);
+    }
+
+    /** Installation goes on when the user comes back with the switch turned on. */
+    private void allowInstalls() {
+        installNext = true;
+        job.error = null;
+        try {
+            startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.fromParts("package", getPackageName(), null)));
+        } catch (ActivityNotFoundException e) {
+            // No such screen on this phone: let the system ask in its own way.
+            job.install(copy);
+        }
     }
 
     private void open(String packageName) {

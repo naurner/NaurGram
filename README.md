@@ -71,7 +71,7 @@ This builds both the module (`app/build/outputs/apk/debug/app-debug.apk`) and th
 
 1. Download `naurgram-installer-*.apk` from [Releases](https://github.com/naurner/NaurGram/releases/latest) and open it. Allow installs from your browser if Android asks.
 2. Choose how to install it (see the table) and tap **Install Naurgram**. If you do not have Instagram 460 or 453, the app opens APKMirror instead: download the full bundle (`.apkm`) of version **460.0.0.45.74** for arm64-v8a, come back and tap **Choose a downloaded file**.
-3. Confirm Android's prompts.
+3. Allow the installer to install apps when it asks, and confirm Android's prompts.
 4. Log in, open your profile and long-press **≡** to see the mod settings.
 
 | | Next to Instagram (recommended) | Instead of Instagram |
@@ -141,7 +141,7 @@ Naurgram: Xposed-модуль для Instagram. Незаметный просм�
 
 1. Скачайте `naurgram-installer-*.apk` из [Releases](https://github.com/naurner/NaurGram/releases/latest) и откройте его. Компьютер не нужен.
 2. Выберите способ установки (см. таблицу) и нажмите **Установить Naurgram**. Если Instagram 460 или 453 у вас нет, приложение откроет APKMirror: скачайте полный набор (`.apkm`) версии **460.0.0.45.74** для arm64-v8a, вернитесь и нажмите **Выбрать скачанный файл**.
-3. Подтвердите запросы Android.
+3. Разрешите установщику ставить приложения, когда он попросит, и подтвердите запросы Android.
 4. Войдите в аккаунт, откройте профиль и удерживайте кнопку **≡**.
 
 | | Рядом с Instagram (советуем) | Вместо Instagram |
