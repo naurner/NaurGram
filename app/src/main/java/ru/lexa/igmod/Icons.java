@@ -110,6 +110,15 @@ final class Icons {
         }
     }
 
+    /**
+     * В копии рядом с Instagram главный значок -- Naurgram, а стандартный лежит
+     * на его месте (CopyManifest в установщике), поэтому подписи меняются местами.
+     */
+    private static String name(Context c, int i) {
+        boolean copy = !Branding.ORIGINAL.equals(c.getPackageName());
+        return L.t(ALL[copy && i < 2 ? 1 - i : i][1]);
+    }
+
     private static String current(Context c) {
         return current(c.getPackageManager(), c.getPackageName());
     }
@@ -126,9 +135,9 @@ final class Icons {
 
     static String currentName(Context c) {
         String now = current(c);
-        for (String[] i : ALL) {
-            if (i[0].equals(now)) {
-                return L.t(i[1]);
+        for (int i = 0; i < ALL.length; i++) {
+            if (ALL[i][0].equals(now)) {
+                return name(c, i);
             }
         }
         return "";
@@ -164,7 +173,7 @@ final class Icons {
                 grid.addView(row);
             }
             String cls = ALL[i][0];
-            View cell = cell(c, cls, L.t(ALL[i][1]), cls.equals(now));
+            View cell = cell(c, cls, name(c, i), cls.equals(now));
             cell.setOnClickListener(v -> {
                 sheet.dialog.dismiss();
                 if (cls.equals(now)) {

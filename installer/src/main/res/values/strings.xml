@@ -7,12 +7,20 @@
     <string name="s_none">Instagram %s is needed. Download it, then choose the file here.</string>
     <string name="s_other">You have Instagram %1$s. The mod needs version %2$s: download it, then choose the file here.</string>
     <string name="s_foreign">The installed Instagram is already modified by something else. Download the original %s, then choose the file here.</string>
-    <string name="s_uninstall">Naurgram is ready. Now remove the regular Instagram: Android does not allow both. Unsent drafts will be lost, your account stays.</string>
+    <string name="s_uninstall">Naurgram is ready. Now remove the regular Instagram, because it is being replaced. Unsent drafts will be lost, your account stays.</string>
     <string name="s_install">Naurgram is ready. Confirm the installation.</string>
     <string name="s_update">Naurgram is installed. An update to %s is available. You will stay logged in.</string>
     <string name="s_done">Naurgram %s is installed. Log in, open your profile and hold the ≡ button to see the settings. Turn off auto-update for Instagram in Google Play.</string>
     <string name="s_cpu">This phone is not supported: a 64-bit ARM processor is needed.</string>
-    <string name="s_system">Instagram is built into this phone\'s firmware, so it cannot be replaced by Naurgram.</string>
+
+    <string name="s_uninstall_copy">Naurgram is ready. The Naurgram on this phone was built differently, so it has to be removed first. You will need to log in again.</string>
+    <string name="s_done_copy">Naurgram %s is installed next to Instagram. Log in, open your profile and hold the ≡ button to see the settings.</string>
+    <string name="c_question">How should Naurgram be installed?</string>
+    <string name="c_copy">Next to Instagram (recommended)</string>
+    <string name="c_copy_text">A separate app with its own icon. Your regular Instagram stays as it is. Log in to Naurgram separately. Links may open in the regular Instagram, and login through the Facebook app may not work.</string>
+    <string name="c_replace">Instead of Instagram</string>
+    <string name="c_replace_text">Links and sharing open in Naurgram, like in the regular app. But Instagram has to be removed first: you log in again and lose unsent drafts. Not possible if Instagram came with the phone.</string>
+    <string name="b_uninstall_copy">Remove the old Naurgram</string>
 
     <string name="b_install">Install Naurgram</string>
     <string name="b_uninstall">Remove regular Instagram</string>

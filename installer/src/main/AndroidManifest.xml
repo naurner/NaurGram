@@ -6,6 +6,7 @@
 
     <queries>
         <package android:name="com.instagram.android" />
+        <package android:name="com.lexa.naurgram.app" />
     </queries>
 
     <application

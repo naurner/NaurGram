@@ -19,6 +19,8 @@ import java.util.zip.ZipInputStream;
  */
 final class IconSplit {
     static final String FILE = "split_naurgram.apk";
+    /** The alias whose icon is swapped with the standard one in the copy. */
+    static final String FIRST = "ru.lexa.naurgram.icon.naurgram";
     private static final String ASSET = "assets/icons.apk";
     /** versionCode in icons/AndroidManifest.xml. */
     private static final int MARKER = 1312904530;

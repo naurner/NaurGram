@@ -70,11 +70,21 @@ This builds both the module (`app/build/outputs/apk/debug/app-debug.apk`) and th
 **On the phone, no computer needed**
 
 1. Download `naurgram-installer-*.apk` from [Releases](https://github.com/naurner/NaurGram/releases/latest) and open it. Allow installs from your browser if Android asks.
-2. Tap **Install Naurgram**. If you do not have Instagram 460 or 453, the app opens APKMirror instead: download the full bundle (`.apkm`) of version **460.0.0.45.74** for arm64-v8a, come back and tap **Choose a downloaded file**.
-3. Confirm Android's prompts: remove the regular Instagram (unsent drafts will be lost), then install the new one.
+2. Choose how to install it (see the table) and tap **Install Naurgram**. If you do not have Instagram 460 or 453, the app opens APKMirror instead: download the full bundle (`.apkm`) of version **460.0.0.45.74** for arm64-v8a, come back and tap **Choose a downloaded file**.
+3. Confirm Android's prompts.
 4. Log in, open your profile and long-press **≡** to see the mod settings.
 
-Turn off automatic updates for Instagram in Google Play. To update the mod, install a newer installer and tap **Update**; you stay logged in. If Android refuses to install the newer installer, uninstall the old one first: it stores nothing you need.
+| | Next to Instagram (recommended) | Instead of Instagram |
+|---|---|---|
+| Regular Instagram | stays, with its account and drafts | has to be removed, unsent drafts are lost |
+| Instagram built into the phone | works | not possible |
+| Links and sharing | may open in the regular Instagram | open in Naurgram |
+| Login through the Facebook app | may not work, use your password | not tested |
+| Google Play | does not touch Naurgram | turn off automatic updates for Instagram |
+
+Why remove anything at all? Android identifies an app by its internal name and signature. A modified app cannot have Meta's signature, so it cannot share the name with the original. "Next to Instagram" gives the copy its own name, `com.lexa.naurgram.app`.
+
+To update the mod, install a newer installer and tap **Update**; you stay logged in. If Android refuses to install the newer installer, uninstall the old one first: it stores nothing you need.
 
 What the installer does: it takes your own copy of Instagram, checks that it is signed by Meta, adds the module with [LSPatch](https://github.com/JingMatrix/LSPatch) on the phone and hands the result to Android. It has no internet permission. Instagram itself is not included, because that is Meta's code. You need a 64-bit ARM phone and about 800 MB of free space.
 
@@ -91,7 +101,7 @@ What the installer does: it takes your own copy of Instagram, checks that it is 
    ```
 
    This creates `naurgram.apks`. Do not share this file.
-5. Uninstall the official Instagram on the phone, copy `naurgram.apks` there and install it with [SAI (Split APKs Installer)](https://github.com/Aefyr/SAI). Or unzip it and use USB: `adb install-multiple *.apk` (in PowerShell: `adb install-multiple (Get-ChildItem *.apk).FullName`).
+5. This way makes only the "instead of Instagram" variant. Uninstall the official Instagram on the phone, copy `naurgram.apks` there and install it with [SAI (Split APKs Installer)](https://github.com/Aefyr/SAI). Or unzip it and use USB: `adb install-multiple *.apk` (in PowerShell: `adb install-multiple (Get-ChildItem *.apk).FullName`).
 
 </details>
 
@@ -130,8 +140,18 @@ Naurgram: Xposed-модуль для Instagram. Незаметный просм�
 ### Установка
 
 1. Скачайте `naurgram-installer-*.apk` из [Releases](https://github.com/naurner/NaurGram/releases/latest) и откройте его. Компьютер не нужен.
-2. Нажмите **Установить Naurgram**. Если Instagram 460 или 453 у вас нет, приложение откроет APKMirror: скачайте полный набор (`.apkm`) версии **460.0.0.45.74** для arm64-v8a, вернитесь и нажмите **Выбрать скачанный файл**.
-3. Подтвердите запросы Android: удалить обычный Instagram (неотправленные черновики пропадут) и установить новый.
+2. Выберите способ установки (см. таблицу) и нажмите **Установить Naurgram**. Если Instagram 460 или 453 у вас нет, приложение откроет APKMirror: скачайте полный набор (`.apkm`) версии **460.0.0.45.74** для arm64-v8a, вернитесь и нажмите **Выбрать скачанный файл**.
+3. Подтвердите запросы Android.
 4. Войдите в аккаунт, откройте профиль и удерживайте кнопку **≡**.
 
-В Google Play отключите автообновление Instagram. Чтобы обновить мод, установите новый установщик и нажмите **Обновить**, входить заново не придётся. Если новый установщик не ставится поверх старого, сначала удалите старый.
+| | Рядом с Instagram (советуем) | Вместо Instagram |
+|---|---|---|
+| Обычный Instagram | остаётся вместе с аккаунтом и черновиками | надо удалить, неотправленные черновики пропадут |
+| Instagram встроен в телефон | подходит | не получится |
+| Ссылки и «Поделиться» | могут открываться в обычном Instagram | открываются в Naurgram |
+| Вход через приложение Facebook | может не сработать, входите по паролю | не проверяли |
+| Google Play | Naurgram не трогает | отключите автообновление Instagram |
+
+Зачем вообще что-то удалять? Android различает приложения по внутреннему имени и подписи. У изменённого приложения не может быть подписи Meta, поэтому жить под одним именем с оригиналом оно не может. В варианте «Рядом» у копии своё имя, `com.lexa.naurgram.app`.
+
+Чтобы обновить мод, установите новый установщик и нажмите **Обновить**, входить заново не придётся. Если новый установщик не ставится поверх старого, сначала удалите старый.

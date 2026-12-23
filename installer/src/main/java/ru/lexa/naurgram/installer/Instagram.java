@@ -19,9 +19,11 @@ import java.util.zip.CRC32;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
-/** What is known about the Instagram installed on this phone. */
+/** What is known about Instagram, or about its Naurgram copy, on this phone. */
 final class Instagram {
     static final String PACKAGE = "com.instagram.android";
+    /** The copy that lives next to Instagram. The module knows this name, see Branding.java. */
+    static final String COPY_PACKAGE = "com.lexa.naurgram.app";
     /** Versions the module has a name table for (V.java); the first one is recommended. */
     static final List<String> VERSIONS = Arrays.asList("460.0.0.45.74", "453.0.0.55.79");
     static final String ORIGIN = "assets/lspatch/origin.apk";
@@ -38,16 +40,21 @@ final class Instagram {
     enum Kind { NONE, ORIGINAL, NAURGRAM, FOREIGN }
 
     final Kind kind;
+    final String packageName;
     final String version;
+    final long versionCode;
     /** Part of the firmware: can be updated by Meta only, never replaced. */
     final boolean system;
     /** Installed Naurgram already has the module bundled with this app. */
     final boolean current;
     final List<File> apks;
 
-    private Instagram(Kind kind, String version, boolean system, boolean current, List<File> apks) {
+    private Instagram(String packageName, Kind kind, String version, long versionCode, boolean system,
+                      boolean current, List<File> apks) {
+        this.packageName = packageName;
         this.kind = kind;
         this.version = version;
+        this.versionCode = versionCode;
         this.system = system;
         this.current = current;
         this.apks = apks;
@@ -57,12 +64,23 @@ final class Instagram {
         return VERSIONS.contains(version);
     }
 
-    static Instagram installed(Context c) {
+    /** Whether the untouched Instagram can be taken from this app. */
+    boolean usable() {
+        if (!supported()) return false;
+        if (kind == Kind.ORIGINAL) return true;
+        if (kind != Kind.NAURGRAM) return false;
+        // Copies built in other ways cannot be turned back; ours always have this part.
+        if (packageName.equals(PACKAGE)) return true;
+        for (File f : apks) if (f.getName().equals(IconSplit.FILE)) return true;
+        return false;
+    }
+
+    static Instagram installed(Context c, String packageName) {
         PackageInfo p;
         try {
-            p = c.getPackageManager().getPackageInfo(PACKAGE, PackageManager.GET_SIGNING_CERTIFICATES);
+            p = c.getPackageManager().getPackageInfo(packageName, PackageManager.GET_SIGNING_CERTIFICATES);
         } catch (PackageManager.NameNotFoundException e) {
-            return new Instagram(Kind.NONE, "", false, false, Collections.emptyList());
+            return new Instagram(packageName, Kind.NONE, "", 0, false, false, Collections.emptyList());
         }
         List<File> apks = new ArrayList<>();
         apks.add(new File(p.applicationInfo.sourceDir));
@@ -85,7 +103,7 @@ final class Instagram {
             }
         }
         boolean system = (p.applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
-        return new Instagram(kind, p.versionName, system, current, apks);
+        return new Instagram(packageName, kind, p.versionName, p.getLongVersionCode(), system, current, apks);
     }
 
     static boolean isMeta(byte[] certificate) {

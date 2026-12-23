@@ -7,12 +7,20 @@
     <string name="s_none">Нужен Instagram %s. Скачайте его и выберите файл здесь.</string>
     <string name="s_other">У вас Instagram %1$s. Моду нужна версия %2$s: скачайте её и выберите файл здесь.</string>
     <string name="s_foreign">Установленный Instagram уже изменён чем-то другим. Скачайте оригинальный %s и выберите файл здесь.</string>
-    <string name="s_uninstall">Naurgram готов. Теперь удалите обычный Instagram: вместе Android их не поставит. Неотправленные черновики пропадут, аккаунт останется.</string>
+    <string name="s_uninstall">Naurgram готов. Теперь удалите обычный Instagram: Naurgram встанет на его место. Неотправленные черновики пропадут, аккаунт останется.</string>
     <string name="s_install">Naurgram готов. Подтвердите установку.</string>
     <string name="s_update">Naurgram установлен. Есть обновление до %s. Входить заново не придётся.</string>
     <string name="s_done">Naurgram %s установлен. Войдите в аккаунт, откройте профиль и удерживайте кнопку ≡, чтобы увидеть настройки. В Google Play отключите автообновление Instagram.</string>
     <string name="s_cpu">Этот телефон не подходит: нужен 64-битный процессор ARM.</string>
-    <string name="s_system">Instagram встроен в прошивку этого телефона, заменить его на Naurgram нельзя.</string>
+
+    <string name="s_uninstall_copy">Naurgram готов. Тот Naurgram, что стоит на телефоне, собран иначе, поэтому его надо сначала удалить. Потом войдите в аккаунт заново.</string>
+    <string name="s_done_copy">Naurgram %s установлен рядом с Instagram. Войдите в аккаунт, откройте профиль и удерживайте кнопку ≡, чтобы увидеть настройки.</string>
+    <string name="c_question">Как установить Naurgram?</string>
+    <string name="c_copy">Рядом с Instagram (советуем)</string>
+    <string name="c_copy_text">Отдельное приложение со своей иконкой. Обычный Instagram остаётся как есть. В Naurgram входите отдельно. Ссылки могут открываться в обычном Instagram, а вход через приложение Facebook может не сработать.</string>
+    <string name="c_replace">Вместо Instagram</string>
+    <string name="c_replace_text">Ссылки и «Поделиться» открываются в Naurgram, как в обычном приложении. Но сначала надо удалить Instagram: войти придётся заново, неотправленные черновики пропадут. Не подойдёт, если Instagram встроен в телефон.</string>
+    <string name="b_uninstall_copy">Удалить старый Naurgram</string>
 
     <string name="b_install">Установить Naurgram</string>
     <string name="b_uninstall">Удалить обычный Instagram</string>

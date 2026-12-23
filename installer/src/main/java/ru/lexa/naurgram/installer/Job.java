@@ -61,7 +61,7 @@ final class Job {
 
     private final Context c;
     private final Handler ui = new Handler(Looper.getMainLooper());
-    private final File input, work, ready;
+    private final File input, work;
 
     Listener listener;
     /** Running step, or null when idle. */
@@ -71,43 +71,54 @@ final class Job {
     String error;
     private volatile int sessionId = -1;
     private volatile long committedAt;
+    private volatile boolean installingCopy;
 
     private Job(Context c) {
         this.c = c;
         input = new File(c.getFilesDir(), "input");
         work = new File(c.getFilesDir(), "work");
-        ready = new File(c.getFilesDir(), "ready-" + BuildConfig.VERSION_CODE);
         // Whatever an interrupted run or an older version of this app left behind.
-        // The current "ready" folder is complete by definition: it appears by a rename.
+        // The current "ready" folders are complete by definition: they appear by a rename.
         File[] old = c.getFilesDir().listFiles();
-        if (old != null) for (File f : old) if (!f.equals(ready)) delete(f);
+        if (old != null) for (File f : old) {
+            if (!f.equals(ready(false)) && !f.equals(ready(true))) delete(f);
+        }
     }
 
     boolean running() {
         return step != null;
     }
 
-    boolean isReady() {
-        return ready.isDirectory();
+    private File ready(boolean copy) {
+        return new File(c.getFilesDir(), (copy ? "ready-copy-" : "ready-") + BuildConfig.VERSION_CODE);
+    }
+
+    boolean isReady(boolean copy) {
+        return ready(copy).isDirectory();
     }
 
     void reset() {
         error = null;
-        delete(ready);
+        delete(ready(false));
+        delete(ready(true));
     }
 
-    /** Patches the installed app, or the file the user picked. */
-    void patch(Instagram installed, Uri picked) {
+    /**
+     * Patches the installed app, or the file the user picked.
+     *
+     * @param copy make a separate app that is installed next to Instagram
+     */
+    void patch(Instagram installed, Uri picked, boolean copy) {
         if (running()) return;
         start(Step.COPY, () -> {
             try {
-                delete(ready);
+                reset();
                 List<File> apks = picked != null ? fromFile(picked)
                         : installed.kind == Instagram.Kind.NAURGRAM ? fromNaurgram(installed.apks)
                         : fromInstalled(installed.apks);
                 List<File> all = new ArrayList<>(apks);
                 all.add(iconSplit(apks.get(0)));
-                runPatcher(all);
+                runPatcher(copy ? renamed(all) : all, ready(copy));
             } finally {
                 delete(input);
                 delete(work);
@@ -115,16 +126,17 @@ final class Job {
         });
     }
 
-    void install() {
+    void install(boolean copy) {
         if (running()) return;
-        start(Step.INSTALL, this::commit);
+        installingCopy = copy;
+        start(Step.INSTALL, () -> commit(copy));
     }
 
     /** The system dialog can be dismissed without any answer; this asks again. */
     void askAgain() {
         if (!waitingForUser()) return;
         step = null;
-        install();
+        install(installingCopy);
     }
 
     /** The system may need several seconds to check the APK before it shows its dialog. */
@@ -139,8 +151,7 @@ final class Job {
         ui.post(() -> {
             step = null;
             if (status == PackageInstaller.STATUS_SUCCESS) {
-                error = null;
-                delete(ready);
+                reset();
             } else {
                 error = describe(status, message);
             }
@@ -159,7 +170,7 @@ final class Job {
             case PackageInstaller.STATUS_FAILURE_CONFLICT:
                 return c.getString(R.string.e_conflict);
             case PackageInstaller.STATUS_FAILURE_STORAGE:
-                return c.getString(R.string.e_space, Formatter.formatFileSize(c, size(ready)));
+                return c.getString(R.string.e_space, Formatter.formatFileSize(c, size(ready(installingCopy))));
             default:
                 return c.getString(R.string.e_generic, message);
         }
@@ -191,6 +202,11 @@ final class Job {
                 }
                 out.add(f);
             }
+        }
+        for (File f : out) {
+            // The copy keeps what is needed to get Meta's file back.
+            File original = new File(input, "original.tmp");
+            if (CopyApk.restore(f, original) && !original.renameTo(f)) throw new IOException("Cannot rename the file");
         }
         verify(out);
         return out;
@@ -310,7 +326,29 @@ final class Job {
         return out;
     }
 
-    private void runPatcher(List<File> apks) throws Exception {
+    /** The same files under the package name of the copy. */
+    private List<File> renamed(List<File> apks) throws IOException {
+        progress(Step.PATCH, -1);
+        File base = apks.get(0), icons = apks.get(apks.size() - 1);
+        int standard = CopyManifest.icon(CopyApk.manifest(base), null);
+        int ours = CopyManifest.icon(CopyApk.manifest(icons), IconSplit.FIRST);
+        File dir = new File(input, "copy");
+        dir.mkdirs();
+        List<File> out = new ArrayList<>();
+        for (File f : apks) {
+            // The copy looks like Naurgram from the start, and Instagram's icon takes the free place.
+            int from = f == base ? standard : f == icons ? ours : 0;
+            byte[] manifest = CopyManifest.rename(CopyApk.manifest(f), from, f == base ? ours : standard);
+            File to = new File(dir, f.getName());
+            CopyApk.write(f, manifest, to);
+            // Files of installed apps stay, our own temporary ones are not needed any more.
+            if (input.equals(f.getParentFile())) f.delete();
+            out.add(to);
+        }
+        return out;
+    }
+
+    private void runPatcher(List<File> apks, File ready) throws Exception {
         progress(Step.PATCH, -1);
         delete(work);
         File out = new File(work, "out");
@@ -361,7 +399,8 @@ final class Job {
         return f;
     }
 
-    private void commit() throws Exception {
+    private void commit(boolean copy) throws Exception {
+        File ready = ready(copy);
         committedAt = 0;
         sessionId = -1;
         File[] apks = ready.listFiles();
@@ -375,7 +414,7 @@ final class Job {
         }
         PackageInstaller.SessionParams params =
                 new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
-        params.setAppPackageName(Instagram.PACKAGE);
+        params.setAppPackageName(copy ? Instagram.COPY_PACKAGE : Instagram.PACKAGE);
         long total = size(ready);
         params.setSize(total);
         int id = installer.createSession(params);
